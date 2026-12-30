@@ -1,0 +1,243 @@
+import os
+from datetime import datetime, date
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_from_directory
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+from werkzeug.security import generate_password_hash, check_password_hash
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-this-secret")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///lunelle.db")
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db = SQLAlchemy(app)
+login_manager = LoginManager(app)
+login_manager.login_view = "login"
+login_manager.login_message = "Please log in to continue."
+
+class User(UserMixin, db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(80), nullable=False)
+    email = db.Column(db.String(160), unique=True, nullable=False, index=True)
+    password_hash = db.Column(db.String(255), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    routines = db.relationship("Routine", backref="owner", cascade="all, delete-orphan")
+    entries = db.relationship("JournalEntry", backref="owner", cascade="all, delete-orphan")
+    moods = db.relationship("Mood", backref="owner", cascade="all, delete-orphan")
+    goals = db.relationship("Goal", backref="owner", cascade="all, delete-orphan")
+
+class Routine(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(120), nullable=False)
+    done = db.Column(db.Boolean, default=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+
+class JournalEntry(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(140), nullable=False)
+    body = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+
+class Mood(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    feeling = db.Column(db.String(40), nullable=False)
+    note = db.Column(db.String(300), default="")
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+
+class Goal(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(140), nullable=False)
+    done = db.Column(db.Boolean, default=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
+
+@app.context_processor
+def inject_year():
+    return {"current_year": datetime.now().year}
+
+@app.route("/")
+def home():
+    if current_user.is_authenticated:
+        return redirect(url_for("dashboard"))
+    return render_template("index.html")
+
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if current_user.is_authenticated:
+        return redirect(url_for("dashboard"))
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        if not name or not email or len(password) < 8:
+            flash("Enter your name and email, and use a password with at least 8 characters.", "error")
+        elif User.query.filter_by(email=email).first():
+            flash("An account with that email already exists.", "error")
+        else:
+            user = User(name=name, email=email, password_hash=generate_password_hash(password))
+            db.session.add(user)
+            db.session.commit()
+            login_user(user)
+            flash("Your little space is ready. Welcome to LUNELLE!", "success")
+            return redirect(url_for("dashboard"))
+    return render_template("auth.html", mode="signup")
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if current_user.is_authenticated:
+        return redirect(url_for("dashboard"))
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        user = User.query.filter_by(email=email).first()
+        if user and check_password_hash(user.password_hash, password):
+            login_user(user)
+            return redirect(url_for("dashboard"))
+        flash("Those details didn't match. Please try again.", "error")
+    return render_template("auth.html", mode="login")
+
+@app.post("/logout")
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for("home"))
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    return render_template(
+        "dashboard.html",
+        routines=Routine.query.filter_by(user_id=current_user.id).all(),
+        goals=Goal.query.filter_by(user_id=current_user.id).all(),
+        latest_entry=JournalEntry.query.filter_by(user_id=current_user.id).order_by(JournalEntry.created_at.desc()).first(),
+        latest_mood=Mood.query.filter_by(user_id=current_user.id).order_by(Mood.created_at.desc()).first()
+    )
+
+@app.route("/routines", methods=["GET", "POST"])
+@login_required
+def routines():
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        if title:
+            db.session.add(Routine(title=title, user_id=current_user.id))
+            db.session.commit()
+            flash("Routine added.", "success")
+        return redirect(url_for("routines"))
+    items = Routine.query.filter_by(user_id=current_user.id).order_by(Routine.id.desc()).all()
+    return render_template("routines.html", items=items)
+
+@app.post("/routines/<int:item_id>/toggle")
+@login_required
+def toggle_routine(item_id):
+    item = Routine.query.filter_by(id=item_id, user_id=current_user.id).first_or_404()
+    item.done = not item.done
+    db.session.commit()
+    return redirect(url_for("routines"))
+
+@app.post("/routines/<int:item_id>/delete")
+@login_required
+def delete_routine(item_id):
+    item = Routine.query.filter_by(id=item_id, user_id=current_user.id).first_or_404()
+    db.session.delete(item)
+    db.session.commit()
+    return redirect(url_for("routines"))
+
+@app.route("/journal", methods=["GET", "POST"])
+@login_required
+def journal():
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        body = request.form.get("body", "").strip()
+        if title and body:
+            db.session.add(JournalEntry(title=title, body=body, user_id=current_user.id))
+            db.session.commit()
+            flash("Your entry has been saved.", "success")
+            return redirect(url_for("journal"))
+        flash("Add a title and a few words before saving.", "error")
+    entries = JournalEntry.query.filter_by(user_id=current_user.id).order_by(JournalEntry.created_at.desc()).all()
+    return render_template("journal.html", entries=entries)
+
+@app.post("/journal/<int:entry_id>/delete")
+@login_required
+def delete_entry(entry_id):
+    entry = JournalEntry.query.filter_by(id=entry_id, user_id=current_user.id).first_or_404()
+    db.session.delete(entry)
+    db.session.commit()
+    return redirect(url_for("journal"))
+
+@app.route("/mood", methods=["GET", "POST"])
+@login_required
+def mood():
+    if request.method == "POST":
+        feeling = request.form.get("feeling", "").strip()
+        note = request.form.get("note", "").strip()
+        if feeling in {"Happy", "Calm", "Okay", "Tired", "Stressed", "Sad"}:
+            db.session.add(Mood(feeling=feeling, note=note[:300], user_id=current_user.id))
+            db.session.commit()
+            flash("Mood check-in saved.", "success")
+            return redirect(url_for("mood"))
+    history = Mood.query.filter_by(user_id=current_user.id).order_by(Mood.created_at.desc()).limit(20).all()
+    return render_template("mood.html", history=history)
+
+@app.route("/goals", methods=["GET", "POST"])
+@login_required
+def goals():
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        if title:
+            db.session.add(Goal(title=title, user_id=current_user.id))
+            db.session.commit()
+            flash("Goal added.", "success")
+        return redirect(url_for("goals"))
+    items = Goal.query.filter_by(user_id=current_user.id).order_by(Goal.id.desc()).all()
+    return render_template("goals.html", items=items)
+
+@app.post("/goals/<int:item_id>/toggle")
+@login_required
+def toggle_goal(item_id):
+    item = Goal.query.filter_by(id=item_id, user_id=current_user.id).first_or_404()
+    item.done = not item.done
+    db.session.commit()
+    return redirect(url_for("goals"))
+
+@app.post("/goals/<int:item_id>/delete")
+@login_required
+def delete_goal(item_id):
+    item = Goal.query.filter_by(id=item_id, user_id=current_user.id).first_or_404()
+    db.session.delete(item)
+    db.session.commit()
+    return redirect(url_for("goals"))
+
+@app.route("/profile", methods=["GET", "POST"])
+@login_required
+def profile():
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        if name:
+            current_user.name = name[:80]
+            db.session.commit()
+            flash("Profile updated.", "success")
+    return render_template("profile.html")
+
+@app.get("/sw.js")
+def service_worker():
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "sw.js", mimetype="application/javascript")
+
+@app.get("/health")
+def health():
+    return jsonify(status="ok", app="LUNELLE")
+
+@app.cli.command("init-db")
+def init_db():
+    db.create_all()
+    print("LUNELLE database tables created.")
+
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
