@@ -332,3 +332,5 @@ a{color:inherit}
 @keyframes luna-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:480px){.luna-widget{right:14px;bottom:14px}.luna-launcher{width:58px;height:58px}.luna-launcher-label{display:none}.luna-panel{position:fixed;right:10px;bottom:82px;width:calc(100vw - 20px);height:min(620px,calc(100vh - 105px));border-radius:19px}}
 @media(prefers-reduced-motion:reduce){.luna-panel{animation:none}.discovery-card,.luna-launcher{transition:none}}
+
+.luna-retailers{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.luna-retailers a{display:inline-flex;padding:6px 9px;border-radius:16px;background:#edf4eb;color:#5d765b;text-decoration:none;font-size:9px;font-weight:600}.luna-retailers a:hover{background:#dfeadb}
