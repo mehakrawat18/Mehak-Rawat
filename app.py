@@ -366,7 +366,11 @@ def beauty_chat():
         if not answer:
             answer = "I couldn't prepare an answer just now. Please try asking in a different way."
         last_question = safe_messages[-1]["content"]
-        search_term = quote_plus(last_question[:100])
+        # Keep retailer searches focused on the product named in discovery prompts.
+        import re
+        product_match = re.search(r"(?:research this beauty product or ingredient|about)\\s*:\\s*([^.!?]+)", last_question, re.IGNORECASE)
+        retailer_query = product_match.group(1).strip() if product_match else last_question[:100]
+        search_term = quote_plus(retailer_query[:100])
         retailers = [
             {"name": "Nykaa", "url": "https://www.nykaa.com/search/result/?q=" + search_term},
             {"name": "Tira", "url": "https://www.tirabeauty.com/search?q=" + search_term},
