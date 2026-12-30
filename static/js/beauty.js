@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const response=await fetch("/api/chat",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({messages:history,language:(document.getElementById("siteLanguage")||{}).value||"en"})
+        body:JSON.stringify({messages:history,language:"en"})
       });
       const data=await response.json();
       typing.remove();
