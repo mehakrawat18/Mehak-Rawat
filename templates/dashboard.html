@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+{% block title %}Your dashboard | LUNELLE{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div>
+    <div class="eyebrow">A NEW DAY, A FRESH PAGE</div>
+    <h1>Hello, {{ current_user.name }} <span class="wave">✿</span></h1>
+    <p class="muted">You don't have to do it all. Just begin with one little thing.</p>
+  </div>
+  <div class="date-chip">YOUR SPACE</div>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel panel-large">
+    <div class="panel-top">
+      <div>
+        <span class="eyebrow">A MOMENT FOR YOU</span>
+        <h2>How are you feeling?</h2>
+      </div>
+      <span class="panel-emoji">☁️</span>
+    </div>
+    <p class="muted">A quick check-in can be a lovely place to start.</p>
+    <a class="soft-link" href="{{ url_for('mood') }}">Check in with yourself ↗</a>
+  </article>
+
+  <article class="panel quote-panel">
+    <span class="quote-mark">“</span>
+    <h2>Small steps still move you forward.</h2>
+    <p>Let today be enough.</p>
+  </article>
+
+  <article class="panel">
+    <span class="eyebrow">YOUR ROUTINES</span>
+    <h2>{{ routines|selectattr('done')|list|length }} / {{ routines|length }}</h2>
+    <p class="muted">little routines completed</p>
+    <a class="soft-link" href="{{ url_for('routines') }}">View routines ↗</a>
+  </article>
+
+  <article class="panel">
+    <span class="eyebrow">YOUR GOALS</span>
+    <h2>{{ goals|selectattr('done')|list|length }} / {{ goals|length }}</h2>
+    <p class="muted">goals you've checked off</p>
+    <a class="soft-link" href="{{ url_for('goals') }}">View goals ↗</a>
+  </article>
+
+  <article class="panel panel-large">
+    <span class="eyebrow">A PAGE FOR YOUR THOUGHTS</span>
+    <h2>{% if latest_entry %}{{ latest_entry.title }}{% else %}Dear diary...{% endif %}</h2>
+    <p class="muted">
+      {% if latest_entry %}
+        Your latest entry is saved. You can always add another page.
+      {% else %}
+        Write about your day, a little win, or anything on your mind.
+      {% endif %}
+    </p>
+    <a class="soft-link" href="{{ url_for('journal') }}">Open your journal ↗</a>
+  </article>
+</section>
+{% endblock %}
