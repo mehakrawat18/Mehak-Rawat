@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+{% block title %}Journal | LUNELLE{% endblock %}
+{% block content %}
+<section class="content-head">
+  <div class="eyebrow">A PAGE THAT'S JUST YOURS</div>
+  <h1>Dear diary...</h1>
+  <p class="muted">No perfect words needed. Just write.</p>
+</section>
+
+<div class="journal-layout">
+  <form method="post" class="content-card journal-form">
+    <label>
+      Today's title
+      <input name="title" maxlength="140" required placeholder="A little title for today">
+    </label>
+    <label>
+      Your thoughts
+      <textarea name="body" rows="7" required placeholder="Today, I..."></textarea>
+    </label>
+    <button class="button" type="submit">Save this page ♡</button>
+  </form>
+
+  <div class="entries">
+    <h2>Your pages</h2>
+    {% for entry in entries %}
+    <article class="entry-card">
+      <div class="entry-date">{{ entry.created_at.strftime('%d %b %Y · %I:%M %p') }}</div>
+      <h3>{{ entry.title }}</h3>
+      <p>{{ entry.body }}</p>
+      <form method="post" action="{{ url_for('delete_entry', entry_id=entry.id) }}">
+        <button class="delete" type="submit">Delete entry</button>
+      </form>
+    </article>
+    {% else %}
+    <p class="empty">Your journal pages will appear here.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
