@@ -144,3 +144,58 @@ a{color:inherit}
  .topic-strip>span{width:100%;text-align:left;margin:0 0 2px}
 }
 @media(max-width:420px){.note-copy p{font-size:9px}.note-copy strong{font-size:15px}}
+
+
+/* Skin onboarding survey */
+.language-control{display:inline-flex;align-items:center;gap:7px;margin-left:18px;padding:7px 10px;border:1px solid #e8e1ed;border-radius:20px;background:#fff;color:#81718f;font-size:12px}
+.language-control>span{font-size:15px}
+.language-control select{border:0;outline:0;background:transparent;color:#655871;font:500 12px 'DM Sans',sans-serif;cursor:pointer}
+.google-translate-hidden{position:absolute;left:-9999px;top:-9999px}
+.goog-te-banner-frame,.goog-te-gadget,.goog-logo-link{display:none!important}
+body{top:0!important}
+.survey-page{max-width:960px;margin:0 auto;padding:62px 22px 90px}
+.survey-heading{text-align:center;max-width:620px;margin:0 auto 35px}
+.survey-heading h1{font:500 clamp(38px,6vw,58px)/1.1 'Playfair Display',serif;margin:13px 0;color:var(--plum)}
+.survey-heading h1 em{color:#927eaa}
+.survey-heading p{color:#817889;font-size:13px;line-height:1.8}
+.survey-progress{height:5px;max-width:220px;margin:23px auto 9px;background:#eee8f1;border-radius:10px;overflow:hidden}
+.survey-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#a18ab9,#c7d9c2);border-radius:10px}
+.survey-heading>small{font-size:8px;letter-spacing:1.7px;color:#a096a6}
+.skin-survey-form{display:grid;gap:17px}
+.survey-card{padding:26px;border:1px solid #ece6ef;border-radius:20px;background:#fff;box-shadow:0 8px 28px rgba(81,68,93,.045)}
+.survey-question{display:flex;gap:15px;align-items:flex-start;margin-bottom:20px}
+.survey-question>span{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;background:#f0eaf6;color:#8c76a4;font-size:11px;font-weight:700}
+.survey-question h2{font:500 21px 'Playfair Display',serif;margin:1px 0 5px;color:#51445d}
+.survey-question p{margin:0;color:#948a9b;font-size:11px;line-height:1.6}
+.skin-type-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.skin-type-option{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px 8px 12px;border:1px solid #eee8f1;border-radius:15px;cursor:pointer;transition:.2s;background:#fff}
+.skin-type-option:has(input:checked){border-color:#9c87b4;background:#faf7fc;box-shadow:0 0 0 2px rgba(156,135,180,.12)}
+.skin-type-option input{position:absolute;top:13px;right:13px;z-index:2;accent-color:#8e7bb0}
+.skin-photo{height:118px;border-radius:10px;background-size:cover;background-position:center;display:block;filter:saturate(.82)}
+.skin-type-option strong{font-size:12px;color:#5b5065;padding:0 4px}
+.skin-type-option small{font-size:10px;line-height:1.5;color:#968c9c;padding:0 4px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.survey-choice{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 13px;border:1px solid #eee8f1;border-radius:12px;background:#fff;color:#6f6478;font-size:11px;cursor:pointer;transition:.2s}
+.survey-choice:has(input:checked){border-color:#a18db6;background:#f8f4fb;color:#594a68}
+.survey-choice input{accent-color:#8e7bb0;width:15px;height:15px;flex:0 0 15px}
+.skin-type-grid>.survey-choice{grid-column:1/-1}
+.survey-textarea{width:100%;resize:vertical;border:1px solid #e9e2ed;border-radius:12px;padding:13px;background:#fdfcff;color:#51445d;font:12px/1.6 'DM Sans',sans-serif;outline:0}
+.survey-textarea:focus{border-color:#ad9abe;box-shadow:0 0 0 3px rgba(230,221,242,.4)}
+.survey-note{font-size:10px;color:#9b929f;line-height:1.6}
+.survey-actions{display:flex;align-items:center;justify-content:space-between;padding:7px 2px}
+.survey-skip{font-size:12px;color:#8d8294;text-decoration:none}
+.survey-skip:hover{text-decoration:underline;color:#69577a}
+.survey-actions .button{cursor:pointer}
+@media(max-width:700px){
+ .language-control{margin-left:0;padding:6px 8px}
+ .topbar{align-items:center}
+ .survey-page{padding:40px 14px 65px}
+ .survey-card{padding:19px 15px;border-radius:16px}
+ .survey-question{gap:10px}
+ .survey-question h2{font-size:18px}
+ .skin-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skin-photo{height:105px}
+ .choice-grid{grid-template-columns:1fr}
+ .survey-actions{gap:12px}
+ .survey-actions .button{padding:12px 16px;font-size:11px}
+}
