@@ -5,13 +5,13 @@
   <div class="survey-heading">
     <span class="eyebrow">LET'S MAKE THIS YOUR SPACE</span>
     <h1>A little about your <em>skin.</em></h1>
-    <p>Answer what you know. There are no right or wrong answers, and you can update these preferences later.</p>
+    <p>Answer what you know. There are no right or wrong answers, and you can update these preferences later. You can skip anything you're unsure about.</p>
     <div class="survey-progress"><span></span></div>
     <small>YOUR BEAUTY PROFILE · ABOUT 2 MINUTES</small>
   </div>
   <form class="skin-survey-form" method="post">
     <section class="survey-card">
-      <div class="survey-question"><span>01</span><div><h2>How would you describe your skin type?</h2><p>Choose the option that usually feels closest. You can select “Not sure”.</p></div></div>
+      <div class="survey-question"><span>01</span><div><h2>How would you describe your skin type?</h2><p>Choose based on how your skin usually feels, not the pictures. The images are decorative examples only; you can select “Not sure”.</p></div></div>
       <div class="skin-type-grid">
         {% for value, title, desc, photo in [
           ("Dry","Dry","Often feels tight or needs extra moisture","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"),
@@ -59,7 +59,7 @@
     <section class="survey-card">
       <div class="survey-question"><span>05</span><div><h2>Are there ingredients or products you already know you avoid?</h2><p>Optional. You can list known allergies or sensitivities, or leave this blank.</p></div></div>
       <textarea class="survey-textarea" name="allergies" rows="3" maxlength="500" placeholder="Optional — e.g. fragrance, a product ingredient, or “not sure”">{{ profile.allergies if profile else "" }}</textarea>
-      <p class="survey-note">This information helps the app show reminders, but it does not replace advice from a healthcare professional.</p>
+      <p class="survey-note">Only share what you're comfortable saving to your account. This is for product-information reminders, not diagnosis or medical advice.</p>
     </section>
 
     <section class="survey-card">
