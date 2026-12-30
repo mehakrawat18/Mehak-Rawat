@@ -357,7 +357,7 @@ def beauty_chat():
         client = OpenAI(api_key=api_key)
         response = client.responses.create(
             model=os.environ.get("OPENAI_MODEL", "gpt-6.3-astra"),
-            instructions=instructions + profile_context + " The user's preferred response language is " + {"hi": "Hindi", "kn": "Kannada", "en": "English"}.get((payload.get("language") or "en"), "English") + ". Respond in that language.",
+            instructions=instructions + profile_context + " Always respond in English, regardless of any language field in the request.",
             tools=[{"type": "web_search"}],
             input=safe_messages,
             max_output_tokens=850
