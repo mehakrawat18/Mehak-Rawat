@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+{% block title %}Goals | LUNELLE{% endblock %}
+{% block content %}
+<section class="content-head">
+  <div class="eyebrow">ONE STEP AT A TIME</div>
+  <h1>Little by little.</h1>
+  <p class="muted">Keep your goals close and celebrate each step.</p>
+</section>
+
+<div class="content-card">
+  <form method="post" class="add-form">
+    <input name="title" maxlength="140" required placeholder="A goal you'd like to work towards...">
+    <button class="button" type="submit">Add goal +</button>
+  </form>
+
+  <div class="item-list">
+    {% for item in items %}
+    <div class="list-item">
+      <form method="post" action="{{ url_for('toggle_goal', item_id=item.id) }}">
+        <button class="check {{ 'checked' if item.done else '' }}" aria-label="Toggle completion">
+          {{ '✓' if item.done else '' }}
+        </button>
+      </form>
+      <span class="{{ 'completed' if item.done else '' }}">{{ item.title }}</span>
+      <form method="post" action="{{ url_for('delete_goal', item_id=item.id) }}">
+        <button class="delete" aria-label="Delete">×</button>
+      </form>
+    </div>
+    {% else %}
+    <p class="empty">Your next goal can start with one small idea ✨</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
