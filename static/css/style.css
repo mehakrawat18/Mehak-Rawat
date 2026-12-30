@@ -582,3 +582,114 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 .beauty-hero .hero-still-life{
   background:transparent!important;
 }
+
+
+/* LUNELLE three-colour palette: Cherry, Almond and Sea Foam */
+:root{
+  --cherry:#943131;
+  --almond:#D9BDA6;
+  --sea-foam:#BAD2DA;
+  --powder-blue:#BAD2DA;
+  --vintage-wine:#943131;
+  --lavender:#BAD2DA;
+  --sage:#BAD2DA;
+  --mist:#BAD2DA;
+  --mint:#BAD2DA;
+  --plum:#943131;
+  --muted:#943131;
+  --line:rgba(148,49,49,.25);
+  --shadow:0 14px 38px rgba(148,49,49,.12);
+}
+html,body,body>main,main,.page,.page-wrapper,.site-main,
+.dashboard-page,.profile-page,.journal-page,.mood-page,.goals-page,
+.routines-page,.survey-page,.auth-page,.content-wrap{
+  background:#BAD2DA!important;
+  color:#943131!important;
+}
+.topbar,.footer,.assistant-section,.how-section,.ingredient-section,
+.product-explorer,.how-lunelle-works{
+  background:#BAD2DA!important;
+  color:#943131!important;
+  border-color:rgba(148,49,49,.25)!important;
+}
+.brand,.nav a,.nav-logout,.eyebrow,.section-kicker,.section-heading>span,
+.beauty-hero h1,.beauty-hero h1 em,.discovery-hero h1,
+.discovery-hero h1 em,.discovery-eyebrow,.discovery-hero-copy>p,
+.hero-copy,.assistant-intro h2,.assistant-intro p,.section-heading h2,
+.explorer-heading h2,.explorer-heading p,.ingredient-copy h2,
+.ingredient-copy>p,.how-lunelle-works h2,.how-steps h3,.how-steps p,
+.product-results-heading strong,.product-results-heading span,
+.catalog-note,.survey-heading h1,.survey-heading p,.auth-card h1,
+.welcome-panel h1,.luna-heading strong,.luna-heading span,
+.footer,.topic-strip>span{
+  color:#943131!important;
+}
+.beauty-hero,.discovery-hero{
+  background:#D9BDA6!important;
+  color:#943131!important;
+}
+.discovery-card,.survey-card,.auth-card,.welcome-panel,
+.how-steps>div,.prompt-card,.beauty-note,.note-art,
+.lavender-card,.sage-card,.mist-card,.no-results{
+  background:#D9BDA6!important;
+  border-color:rgba(148,49,49,.28)!important;
+  color:#943131!important;
+}
+.discovery-card .product-art,.discovery-card .art-lilac,
+.discovery-card .art-sage,.discovery-card .art-peach,
+.discovery-card .art-rose,.discovery-card .art-blue,
+.discovery-card .art-green{
+  background:#D9BDA6!important;
+}
+.discovery-card .product-art-tag,.discovery-card .product-category,
+.discovery-card .product-card-copy h3,.discovery-card .product-card-copy p,
+.discovery-card .product-ask,.discovery-card .product-ask:hover{
+  color:#943131!important;
+}
+.discovery-card .product-ask{
+  border-top:1px solid rgba(148,49,49,.3)!important;
+}
+.product-search,.product-search input,.language-control select,
+.chat-composer,.luna-composer,.chat-shell,.chat-main,.chat-sidebar,
+.luna-panel,.chat-messages,.luna-messages{
+  background:#D9BDA6!important;
+  border-color:rgba(148,49,49,.35)!important;
+  color:#943131!important;
+}
+.product-search input::placeholder,.chat-composer textarea::placeholder,
+.luna-composer textarea::placeholder{
+  color:#943131!important;opacity:.7;
+}
+.button,.hero-cta,.discovery-cta,.ingredient-ask,.product-search button,
+.no-results button,.chat-composer button,.luna-composer button,
+.luna-launcher,.category-chip.active,.category-chip:hover,
+.new-chat-button,.luna-starters button,.luna-head-button{
+  background:#943131!important;
+  border-color:#943131!important;
+  color:#D9BDA6!important;
+}
+.button:hover,.hero-cta:hover,.discovery-cta:hover,
+.ingredient-ask:hover,.product-search button:hover{
+  background:#762525!important;
+}
+.product-bottle,.product-jar,.bot-avatar,.message-avatar,
+.welcome-mark,.luna-avatar,.luna-welcome-mark{
+  background:#BAD2DA!important;
+  color:#943131!important;
+  border-color:#943131!important;
+}
+.luna-panel-head,.chat-top,.chat-main-top,.chat-sidebar{
+  background:#BAD2DA!important;
+  color:#943131!important;
+}
+.luna-heading strong,.luna-heading span,.luna-welcome h3,
+.luna-welcome p,.chat-top strong,.chat-top small{
+  color:#943131!important;
+}
+.message-content,.luna-message .bubble,.user-message .message-content{
+  background:#D9BDA6!important;
+  color:#943131!important;
+}
+.discovery-card .product-bottle,.discovery-card .product-jar{
+  background:#BAD2DA!important;color:#943131!important;
+}
