@@ -80,7 +80,7 @@
   window.LUNELLE_TRANSLATOR = { setLanguage: translatePage };
   document.addEventListener("DOMContentLoaded", function () {
     const picker = document.getElementById("siteLanguage");
-    const saved = "en";
+    const saved = localStorage.getItem("lunelle-language") || "en";
     if (picker) picker.addEventListener("change", function () { translatePage(picker.value); });
     translatePage(saved);
     const observer = new MutationObserver(function () {
