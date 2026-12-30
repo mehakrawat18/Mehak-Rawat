@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var message=value.trim();if(!message||sendButton.disabled)return;
   welcome.hidden=true;addMessage("user",message);history.push({role:"user",content:message});input.value="";input.style.height="auto";sendButton.disabled=true;
   var typing=document.createElement("div");typing.className="typing-indicator";typing.textContent="LUNELLE is thinking…";messagesEl.appendChild(typing);messagesEl.scrollTop=messagesEl.scrollHeight;
-  try{var response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});var data=await response.json();typing.remove();if(!response.ok)throw new Error(data.error||"The assistant could not respond.");addMessage("assistant",data.answer,data.retailers||[]);history.push({role:"assistant",content:data.answer});if(history.length>12)history=history.slice(-12);}
+  try{var response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history,language:(document.getElementById("siteLanguage")||{}).value||"en"})});var data=await response.json();typing.remove();if(!response.ok)throw new Error(data.error||"The assistant could not respond.");addMessage("assistant",data.answer,data.retailers||[]);history.push({role:"assistant",content:data.answer});if(history.length>12)history=history.slice(-12);}
   catch(error){typing.remove();addMessage("assistant",error.message||"Something went wrong. Please try again.");history.pop();}
   finally{sendButton.disabled=false;input.focus();}
  }
