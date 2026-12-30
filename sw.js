@@ -1,5 +1,5 @@
-const CACHE_NAME="lunelle-static-v12";
-const STATIC_ASSETS=["/","/static/css/style.css?v=12","/static/js/app.js?v=12","/static/js/beauty.js?v=12","/static/js/discovery.js?v=12"];
+const CACHE_NAME="lunelle-static-v13";
+const STATIC_ASSETS=["/","/static/css/style.css?v=13","/static/js/app.js?v=13","/static/js/beauty.js?v=13","/static/js/discovery.js?v=13"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(STATIC_ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
