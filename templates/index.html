@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% block title %}LUNELLE | A little space to bloom{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">A SOFTER WAY TO KEEP GROWING</div>
+  <h1>A little space<br><em>to bloom.</em></h1>
+  <p class="hero-copy">A personal corner for your thoughts, little wins, gentle routines and everyday progress.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('signup') }}">Create your space <span>↗</span></a>
+    <a class="text-link" href="{{ url_for('login') }}">I already have an account</a>
+  </div>
+  <div class="hero-note">✧ grow gently · one day at a time ✧</div>
+</section>
+<section class="feature-section">
+  <div class="section-heading">
+    <span>YOUR LITTLE WORLD</span>
+    <h2>Make room for you.</h2>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card blush">
+      <div class="feature-icon">📖</div>
+      <h3>Daily journal</h3>
+      <p>Save thoughts, memories and the small things you want to remember.</p>
+    </article>
+    <article class="feature-card lilac">
+      <div class="feature-icon">☁️</div>
+      <h3>Mood check-ins</h3>
+      <p>Pause for a moment and notice how you're feeling.</p>
+    </article>
+    <article class="feature-card cream">
+      <div class="feature-icon">🕯️</div>
+      <h3>Gentle routines</h3>
+      <p>Keep track of the little habits that make your day feel yours.</p>
+    </article>
+    <article class="feature-card sage">
+      <div class="feature-icon">🌱</div>
+      <h3>Personal goals</h3>
+      <p>Break big dreams into small steps you can celebrate.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}
