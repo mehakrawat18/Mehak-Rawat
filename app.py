@@ -157,6 +157,16 @@ def skin_survey():
 @app.get("/skin-survey/skip")
 @login_required
 def skip_skin_survey():
+    profile = SkinProfile.query.filter_by(user_id=current_user.id).first()
+    if not profile:
+        db.session.add(SkinProfile(
+            user_id=current_user.id,
+            skin_type="Not sure",
+            skin_feel="Not sure",
+            sensitivity="Not sure",
+            routine_level="Not answered"
+        ))
+        db.session.commit()
     return redirect(url_for("home"))
 
 @app.post("/logout")
@@ -314,6 +324,18 @@ def beauty_chat():
     if not safe_messages or safe_messages[-1]["role"] != "user":
         return jsonify(error="Please send a question to continue."), 400
 
+    profile_context = ""
+    if current_user.is_authenticated:
+        profile = SkinProfile.query.filter_by(user_id=current_user.id).first()
+        if profile:
+            profile_context = (
+                " The signed-in user's optional self-reported preferences are: "
+                f"skin type {profile.skin_type}; usual post-cleansing feel {profile.skin_feel}; "
+                f"product sensitivity {profile.sensitivity}; interests {profile.interests}; "
+                f"known avoidances they entered {profile.allergies}. Treat these as preferences, "
+                "not diagnoses. Do not infer anything beyond what they selected."
+            )
+
     instructions = (
         "You are LUNELLE, a careful, friendly beauty-product information assistant. "
         "Explain cosmetics and skincare in clear, age-appropriate language. For a product, cover: "
@@ -335,7 +357,7 @@ def beauty_chat():
         client = OpenAI(api_key=api_key)
         response = client.responses.create(
             model=os.environ.get("OPENAI_MODEL", "gpt-6.3-astra"),
-            instructions=instructions + " The user's preferred response language is " + {"hi": "Hindi", "kn": "Kannada", "en": "English"}.get((payload.get("language") or "en"), "English") + ". Respond in that language.",
+            instructions=instructions + profile_context + " The user's preferred response language is " + {"hi": "Hindi", "kn": "Kannada", "en": "English"}.get((payload.get("language") or "en"), "English") + ". Respond in that language.",
             tools=[{"type": "web_search"}],
             input=safe_messages,
             max_output_tokens=850
