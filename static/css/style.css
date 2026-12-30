@@ -396,3 +396,123 @@ body{background:#F5F8FB;color:#762F35}
 .how-section,.ingredient-section{background:linear-gradient(115deg,#EAF1F6,#DCEAF3)}
 .luna-messages{background:linear-gradient(145deg,#F8FAFC,#EAF1F6)}
 .luna-launcher-label{color:#762F35;border-color:#D7E3EC}
+
+ 
+/* LUNELLE final two-colour theme: Powder Blue + Vintage Wine */
+:root{
+  --powder-blue:#9DB3D3;
+  --vintage-wine:#3F1521;
+  --lavender:#9DB3D3;
+  --sage:#9DB3D3;
+  --mist:#9DB3D3;
+  --mint:#9DB3D3;
+  --plum:#3F1521;
+  --muted:#3F1521;
+  --line:#3F1521;
+  --shadow:0 16px 42px rgba(63,21,33,.18);
+}
+html,body,.page,.chatgpt-app,.chat-main,.product-explorer,.how-lunelle-works,
+.survey-page,.auth-wrap,.chat-main-top{
+  background:#9DB3D3!important;
+  color:#3F1521!important;
+}
+body,*{--lunelle-blue:#9DB3D3;--lunelle-wine:#3F1521}
+body{color:#3F1521!important}
+.topbar,.footer,.assistant-section,.how-section,.ingredient-section,
+.chat-sidebar,.chat-shell,.chat-main,.product-explorer,.how-lunelle-works{
+  background:#9DB3D3!important;
+  color:#3F1521!important;
+}
+.topbar{border-color:#3F1521!important}
+.brand,.brand span,.nav a,.nav-logout,.eyebrow,.section-kicker,
+.section-heading>span,.beauty-hero h1,.beauty-hero h1 em,.hero-copy,
+.hero-orbit,.assistant-intro h2,.assistant-intro p,.section-heading h2,
+.discovery-hero h1,.discovery-hero h1 em,.discovery-eyebrow,
+.discovery-hero-copy>p,.explorer-heading h2,.explorer-heading p,
+.ingredient-copy h2,.ingredient-copy>p,.how-lunelle-works h2,
+.how-steps h3,.how-steps p,.product-results-heading strong,
+.product-results-heading span,.product-category,.product-card-copy h3,
+.product-card-copy p,.catalog-note,.survey-heading h1,.survey-heading p,
+.auth-card h1,.auth-card>.muted,.welcome-panel h1,.welcome-panel>p,
+.sidebar-brand,.sidebar-prompt,.sidebar-label,.model-pill,
+.luna-heading strong,.luna-heading span,.luna-welcome h3,.luna-welcome p,
+.footer,.flash,.topic-strip>span,.topic-strip button{
+  color:#3F1521!important;
+}
+.beauty-hero,.discovery-hero,.hero-glow-one,.hero-glow-two,
+.auth-art,.how-card,.lavender-card,.sage-card,.mist-card,
+.beauty-note,.note-art,.product-art,.art-lilac,.art-sage,.art-peach,
+.art-rose,.art-blue,.art-green,.no-results,.ingredient-pills span,
+.how-steps>div,.prompt-card,.survey-card,.auth-card,.welcome-panel,
+.chat-messages,.luna-messages{
+  background:#3F1521!important;
+  color:#9DB3D3!important;
+}
+.beauty-hero h1,.discovery-hero h1,.assistant-intro h2,
+.section-heading h2,.explorer-heading h2,.ingredient-copy h2,
+.how-lunelle-works h2,.product-card-copy h3,.how-steps h3,
+.survey-heading h1,.auth-card h1,.welcome-panel h1,.luna-welcome h3{
+  color:#3F1521!important;
+}
+.button,.hero-cta,.discovery-cta,.ingredient-ask,.product-search button,
+.no-results button,.chat-composer button,.luna-composer button,.luna-launcher,
+.category-chip.active,.category-chip:hover,.new-chat-button,
+.luna-starters button,.luna-head-button{
+  background:#3F1521!important;
+  border-color:#3F1521!important;
+  color:#9DB3D3!important;
+}
+.button:hover,.hero-cta:hover,.discovery-cta:hover,.ingredient-ask:hover,
+.product-search button:hover,.no-results button:hover{
+  background:#2E1019!important;
+}
+.product-search,.chat-composer,.luna-composer,.language-control,
+.language-control select,.model-pill,.new-chat-button,.prompt-card,
+.category-chip,.luna-starters button,.luna-head-button,
+.auth-card .form input{
+  background:#3F1521!important;
+  border-color:#9DB3D3!important;
+  color:#9DB3D3!important;
+}
+.product-search input,.chat-composer textarea,.luna-composer textarea,
+.auth-card .form input,.language-control select{
+  color:#9DB3D3!important;
+}
+.product-search input::placeholder,.chat-composer textarea::placeholder,
+.luna-composer textarea::placeholder,.auth-card .form input::placeholder{
+  color:#9DB3D3!important;opacity:.75;
+}
+.discovery-card,.chat-shell,.chatgpt-app,.chat-main,.chat-sidebar,
+.luna-panel,.chat-top,.luna-panel-head,.chat-main-top,
+.survey-card,.auth-wrap{
+  background:#3F1521!important;
+  border-color:#9DB3D3!important;
+  color:#9DB3D3!important;
+}
+.discovery-card *,.chat-shell *,.chatgpt-app *,.luna-panel *,
+.survey-card *,.auth-wrap *{
+  border-color:rgba(157,179,211,.55);
+}
+.discovery-card .product-card-copy h3,.discovery-card .product-card-copy p,
+.discovery-card .product-category,.chat-top strong,.chat-top small,
+.luna-heading strong,.luna-heading span,.luna-welcome h3,.luna-welcome p,
+.message-content,.luna-message .bubble,.auth-card .form label,
+.auth-card .switch-auth,.auth-card .switch-auth a{
+  color:#9DB3D3!important;
+}
+.message-content,.luna-message .bubble,.user-message .message-content{
+  background:#3F1521!important;color:#9DB3D3!important;
+}
+.bot-avatar,.message-avatar,.welcome-mark,.luna-avatar,.luna-welcome-mark,
+.note-bottle,.product-bottle,.product-jar,.still-life-bottle{
+  background:#9DB3D3!important;color:#3F1521!important;border-color:#9DB3D3!important;
+}
+.product-search:focus-within,.chat-composer:focus-within,.luna-composer:focus-within{
+  border-color:#9DB3D3!important;box-shadow:0 0 0 3px rgba(157,179,211,.3)!important;
+}
+.retailer-links a,.luna-retailers a{
+  background:#9DB3D3!important;color:#3F1521!important;
+}
+@media(max-width:760px){
+  .topbar,.nav{background:#9DB3D3!important}
+}
