@@ -564,3 +564,21 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 .discovery-card .product-lipstick{
   color:#F7F0E5!important;
 }
+
+
+/* Homepage opening hero: cream canvas with cherry-red slogan */
+.discovery-hero,.beauty-hero{
+  background:#F7F0E5!important;
+  color:#3F1521!important;
+}
+.discovery-hero h1,.discovery-hero h1 em,
+.beauty-hero h1,.beauty-hero h1 em{
+  color:#3F1521!important;
+}
+.discovery-eyebrow,.discovery-hero-copy>p,.hero-copy{
+  color:#3F1521!important;
+}
+.discovery-hero .hero-still-life,
+.beauty-hero .hero-still-life{
+  background:transparent!important;
+}
