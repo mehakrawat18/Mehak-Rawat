@@ -1,44 +1,34 @@
 {% extends "base.html" %}
-{% block title %}LUNELLE | Your AI beauty companion{% endblock %}
+{% block title %}LUNELLE | Beauty assistant{% endblock %}
 {% block content %}
-<section class="beauty-hero">
-  <div class="eyebrow">YOUR LITTLE BEAUTY COMPANION</div>
-  <h1>Beauty, made<br><em>a little clearer.</em></h1>
-  <p class="hero-copy">Curious about a beauty product? Ask away. Discover what it does, how to use it and where to find it.</p>
-  <a class="button hero-cta" href="#assistant">Ask LUNELLE <span>↗</span></a>
-  <div class="hero-orbit" aria-hidden="true"><span>✿</span><small>learn · explore · glow</small></div>
+<div class="chatgpt-app">
+<aside class="chat-sidebar">
+<a class="sidebar-brand" href="{{ url_for('home') }}">LUNELLE <span>✿</span></a>
+<button class="new-chat-button" id="newChatButton" type="button"><span>＋</span> New chat</button>
+<div class="sidebar-label">EXPLORE</div>
+<button class="sidebar-prompt" type="button" data-prompt="Explain the difference between niacinamide and vitamin C."><span>✧</span> Ingredients guide</button>
+<button class="sidebar-prompt" type="button" data-prompt="How do I choose a sunscreen and understand its SPF?"><span>☼</span> Sunscreen basics</button>
+<button class="sidebar-prompt" type="button" data-prompt="What should I look for in a gentle moisturiser?"><span>♡</span> Product discovery</button>
+<div class="sidebar-bottom"><span class="sidebar-flower">✿</span><p>Your calm corner for beauty questions.</p></div>
+</aside>
+<main class="chat-main">
+<div class="chat-main-top"><div class="mobile-brand">LUNELLE <span>✿</span></div><div class="model-pill">Beauty assistant <span>⌄</span></div></div>
+<section class="chat-workspace">
+<div class="welcome-panel" id="welcomePanel"><div class="welcome-mark">✿</div>
+<h1>What can I help you <em>discover?</em></h1>
+<p>Ask about beauty products, ingredients, how to use them or what to look out for.</p>
+<div class="prompt-grid">
+<button type="button" class="prompt-card" data-prompt="What does niacinamide serum do, and how is it usually used?"><span>✧</span><strong>Understand an ingredient</strong><small>What does niacinamide do?</small></button>
+<button type="button" class="prompt-card" data-prompt="Explain sunscreen, SPF and how to apply it."><span>☼</span><strong>Learn about a product</strong><small>Help me understand sunscreen</small></button>
+<button type="button" class="prompt-card" data-prompt="What should I know about hyaluronic acid in skincare?"><span>❀</span><strong>Explore skincare</strong><small>Tell me about hyaluronic acid</small></button>
+<button type="button" class="prompt-card" data-prompt="What should I check before buying a moisturiser?"><span>♡</span><strong>Shop more thoughtfully</strong><small>What to check in a moisturiser</small></button>
+</div></div>
+<div class="chat-messages" id="chatMessages" aria-live="polite"></div>
 </section>
-<section class="assistant-section" id="assistant">
-  <div class="assistant-intro">
-    <span class="section-kicker">A FRIENDLY GUIDE TO YOUR BEAUTY SHELF</span>
-    <h2>What would you like to know?</h2>
-    <p>Search for a product or ask a beauty question in your own words.</p>
-  </div>
-  <div class="chat-shell">
-    <div class="chat-top"><div class="bot-avatar">✿</div><div><strong>LUNELLE AI</strong><small>Your beauty product guide</small></div><span class="online-dot" title="Assistant ready"></span></div>
-    <div class="chat-messages" id="chatMessages" aria-live="polite">
-      <div class="message assistant-message"><div class="message-avatar">✿</div><div class="message-content"><p>Hi! I'm your LUNELLE beauty assistant. 🌿</p><p>Tell me the name of a beauty product or ingredient, and I'll help you understand what it does, how to use it, what to keep in mind and where to look for it.</p></div></div>
-    </div>
-    <div class="suggestion-label">TRY ASKING</div>
-    <div class="suggestion-chips">
-      <button type="button" class="suggestion-chip" data-prompt="What is niacinamide serum used for and how do I use it?">What does niacinamide do?</button>
-      <button type="button" class="suggestion-chip" data-prompt="Explain how to choose and use sunscreen.">Help me understand sunscreen</button>
-      <button type="button" class="suggestion-chip" data-prompt="What should I know about hyaluronic acid?">Tell me about hyaluronic acid</button>
-    </div>
-    <form class="chat-composer" id="chatForm">
-      <label class="sr-only" for="chatInput">Ask about a beauty product</label>
-      <textarea id="chatInput" rows="1" maxlength="1200" placeholder="Ask about a product, ingredient or routine..." required></textarea>
-      <button type="submit" id="sendButton" aria-label="Send message">↑</button>
-    </form>
-    <p class="chat-disclaimer">LUNELLE shares general educational information, not personal medical advice. Always check the product label and patch-test new skincare products.</p>
-  </div>
-</section>
-<section class="how-section" id="how-it-works">
-  <div class="section-heading"><span>BEAUTY KNOW-HOW, WITHOUT THE CONFUSION</span><h2>Three little steps</h2></div>
-  <div class="how-grid">
-    <article class="how-card lavender-card"><span>01</span><div class="how-icon">⌕</div><h3>Ask about it</h3><p>Type a product name, ingredient or beauty question.</p></article>
-    <article class="how-card sage-card"><span>02</span><div class="how-icon">✧</div><h3>Understand it</h3><p>Get a clear explanation of uses, application and precautions.</p></article>
-    <article class="how-card mist-card"><span>03</span><div class="how-icon">♡</div><h3>Find it</h3><p>Explore retailer search links to check product listings and availability.</p></article>
-  </div>
-</section>
+<div class="composer-area"><form class="chat-composer" id="chatForm">
+<label class="sr-only" for="chatInput">Ask LUNELLE a question</label>
+<textarea id="chatInput" rows="1" maxlength="1200" placeholder="Message LUNELLE..." required></textarea>
+<button type="submit" id="sendButton" aria-label="Send message">↑</button>
+</form><p class="chat-disclaimer">LUNELLE can make mistakes. Check product labels and consult a qualified professional for medical concerns.</p></div>
+</main></div>
 {% endblock %}
