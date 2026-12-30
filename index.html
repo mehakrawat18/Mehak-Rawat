@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNELLE | A little space to bloom</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      background: #faf7ff;
+      color: #554768;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 8%;
+      background: #fff;
+    }
+
+    .logo {
+      font-size: 27px;
+      letter-spacing: 5px;
+      color: #9276b5;
+    }
+
+    nav a {
+      color: #746181;
+      text-decoration: none;
+      margin-left: 22px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg,#f1e8ff,#fdf8ff,#e9ddfa);
+    }
+
+    .hero p {
+      font-family: Arial, sans-serif;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 8vw, 85px);
+      font-weight: normal;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      background: #9b7cbd;
+      color: white;
+      padding: 15px 32px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+    }
+
+    .section {
+      padding: 70px 8%;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 35px;
+      font-weight: normal;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 20px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px #cbb9df33;
+    }
+
+    .card span {
+      font-size: 35px;
+    }
+
+    .card h3 {
+      margin: 18px 0 10px;
+      font-size: 21px;
+    }
+
+    .card p {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #83778e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #eee5f8;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    @media(max-width:600px) {
+      nav { flex-direction: column; gap: 18px; }
+      nav a { margin: 0 7px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">LUNELLE</div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <p>YOUR PERSONAL SPACE FOR WELLNESS</p>
+    <h1>A little space<br>to bloom.</h1>
+    <div class="subtitle">
+      Slow down, reconnect and become the best version of yourself.
+    </div>
+    <a href="#explore" class="btn">Explore your space ♡</a>
+  </section>
+
+  <section class="section" id="explore">
+    <h2>Your little world</h2>
+    <div class="cards">
+      <div class="card">
+        <span>🌷</span>
+        <h3>Daily Journal</h3>
+        <p>A place to put your thoughts and reflect on your day.</p>
+      </div>
+      <div class="card">
+        <span>☁️</span>
+        <h3>Mood Tracker</h3>
+        <p>Check in with yourself and understand your feelings.</p>
+      </div>
+      <div class="card">
+        <span>🕯️</span>
+        <h3>Self Care</h3>
+        <p>Make time for little moments that matter.</p>
+      </div>
+      <div class="card">
+        <span>🌙</span>
+        <h3>Your Goals</h3>
+        <p>Keep track of your dreams, one step at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>Bloom at your own pace.</h2>
+    <p>There is no rush. This is your space, your journey, your little world.</p>
+  </section>
+
+  <footer>© 2026 LUNELLE · A little space to bloom ♡</footer>
+
+</body>
+</html>
