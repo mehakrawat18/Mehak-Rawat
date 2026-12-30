@@ -334,3 +334,42 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.luna-panel{animation:none}.discovery-card,.luna-launcher{transition:none}}
 
 .luna-retailers{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.luna-retailers a{display:inline-flex;padding:6px 9px;border-radius:16px;background:#edf4eb;color:#5d765b;text-decoration:none;font-size:9px;font-weight:600}.luna-retailers a:hover{background:#dfeadb}
+
+
+/* Keep the language picker compact and anchored in the site header. */
+.topbar .language-control{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:auto!important;
+  min-width:112px!important;
+  height:42px!important;
+  margin:0 0 0 18px!important;
+  padding:6px 12px!important;
+  border:1px solid #ded5e6!important;
+  border-radius:24px!important;
+  background:#fff!important;
+  color:#55465f!important;
+  font:500 12px 'DM Sans',sans-serif!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+.topbar .language-control>span{font-size:16px!important;line-height:1!important}
+.topbar .language-control select{
+  display:block!important;
+  width:76px!important;
+  max-width:76px!important;
+  min-width:0!important;
+  height:26px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#55465f!important;
+  font:500 12px 'DM Sans',sans-serif!important;
+  line-height:1.2!important;
+  appearance:auto!important;
+}
