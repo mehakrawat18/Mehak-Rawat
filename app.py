@@ -59,6 +59,18 @@ class Goal(db.Model):
     done = db.Column(db.Boolean, default=False)
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
 
+class SkinProfile(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), unique=True, nullable=False)
+    skin_type = db.Column(db.String(40), nullable=False)
+    skin_feel = db.Column(db.String(40), nullable=False)
+    concerns = db.Column(db.Text, default="")
+    sensitivity = db.Column(db.String(40), nullable=False)
+    allergies = db.Column(db.Text, default="")
+    interests = db.Column(db.Text, default="")
+    routine_level = db.Column(db.String(40), default="")
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
@@ -69,8 +81,6 @@ def inject_year():
 
 @app.route("/")
 def home():
-    if current_user.is_authenticated:
-        return redirect(url_for("dashboard"))
     return render_template("index.html")
 
 @app.route("/signup", methods=["GET", "POST"])
@@ -90,8 +100,8 @@ def signup():
             db.session.add(user)
             db.session.commit()
             login_user(user)
-            flash("Your little space is ready. Welcome to LUNELLE!", "success")
-            return redirect(url_for("dashboard"))
+            flash("Your account is ready. Let's personalise your beauty space!", "success")
+            return redirect(url_for("skin_survey"))
     return render_template("auth.html", mode="signup")
 
 @app.route("/login", methods=["GET", "POST"])
@@ -104,9 +114,50 @@ def login():
         user = User.query.filter_by(email=email).first()
         if user and check_password_hash(user.password_hash, password):
             login_user(user)
-            return redirect(url_for("dashboard"))
+            if not SkinProfile.query.filter_by(user_id=user.id).first():
+                return redirect(url_for("skin_survey"))
+            return redirect(url_for("home"))
         flash("Those details didn't match. Please try again.", "error")
     return render_template("auth.html", mode="login")
+
+@app.route("/skin-survey", methods=["GET", "POST"])
+@login_required
+def skin_survey():
+    profile = SkinProfile.query.filter_by(user_id=current_user.id).first()
+    if request.method == "POST":
+        skin_type = request.form.get("skin_type", "").strip()
+        skin_feel = request.form.get("skin_feel", "").strip()
+        sensitivity = request.form.get("sensitivity", "").strip()
+        allowed_types = {"Dry", "Oily", "Combination", "Normal", "Not sure"}
+        allowed_feels = {"Tight or flaky", "Shiny", "Both dry and shiny", "Comfortable", "Changes often", "Not sure"}
+        allowed_sensitivity = {"Often reacts", "Sometimes reacts", "Rarely reacts", "Not sure"}
+        if skin_type not in allowed_types or skin_feel not in allowed_feels or sensitivity not in allowed_sensitivity:
+            flash("Please answer the required questions to continue.", "error")
+            return render_template("skin_survey.html", profile=profile)
+        values = {
+            "skin_type": skin_type,
+            "skin_feel": skin_feel,
+            "sensitivity": sensitivity,
+            "concerns": ", ".join(request.form.getlist("concerns"))[:500],
+            "allergies": request.form.get("allergies", "").strip()[:500],
+            "interests": ", ".join(request.form.getlist("interests"))[:500],
+            "routine_level": request.form.get("routine_level", "").strip()[:40]
+        }
+        if profile:
+            for key, value in values.items():
+                setattr(profile, key, value)
+        else:
+            profile = SkinProfile(user_id=current_user.id, **values)
+            db.session.add(profile)
+        db.session.commit()
+        flash("Your beauty preferences have been saved. You can update them anytime.", "success")
+        return redirect(url_for("home"))
+    return render_template("skin_survey.html", profile=profile)
+
+@app.get("/skin-survey/skip")
+@login_required
+def skip_skin_survey():
+    return redirect(url_for("home"))
 
 @app.post("/logout")
 @login_required
@@ -284,7 +335,7 @@ def beauty_chat():
         client = OpenAI(api_key=api_key)
         response = client.responses.create(
             model=os.environ.get("OPENAI_MODEL", "gpt-6.3-astra"),
-            instructions=instructions,
+            instructions=instructions + " The user's preferred response language is " + {"hi": "Hindi", "kn": "Kannada", "en": "English"}.get((payload.get("language") or "en"), "English") + ". Respond in that language.",
             tools=[{"type": "web_search"}],
             input=safe_messages,
             max_output_tokens=850
