@@ -10,20 +10,23 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
   <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
   <script defer src="{{ url_for('static', filename='js/beauty.js') }}"></script>
+  <script defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="{{ url_for('home') }}">LUNELLE<span>✿</span></a>
   <nav class="nav">
-    <a href="{{ url_for('home') }}#assistant">Beauty assistant</a>
-    <a href="{{ url_for('home') }}#how-it-works">How it works</a>
+    <a href="{{ url_for('home') }}">Beauty assistant</a>
     {% if current_user.is_authenticated %}
+      <a href="{{ url_for('skin_survey') }}">Skin profile</a>
       <a href="{{ url_for('profile') }}">Profile</a>
       <form class="inline" method="post" action="{{ url_for('logout') }}"><button class="nav-logout" type="submit">Log out</button></form>
     {% else %}
       <a href="{{ url_for('login') }}">Log in</a>
     {% endif %}
   </nav>
+  <label class="language-control" aria-label="Translate website"><span>文</span><select id="siteLanguage" aria-label="Website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select></label>
+  <div id="google_translate_element" class="google-translate-hidden"></div>
 </header>
 <main class="page">
   {% with messages = get_flashed_messages(with_categories=true) %}
