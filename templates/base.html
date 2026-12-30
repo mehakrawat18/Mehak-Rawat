@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f0f8">
-  <meta name="description" content="LUNELLE — your gentle AI guide to beauty products.">
+  <meta name="description" content="LUNELLE — explore beauty products, understand ingredients and ask Luna, your beauty AI assistant.">
   <title>{% block title %}LUNELLE | Beauty, made clearer{% endblock %}</title>
   <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=7">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=8">
   <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
-  <script defer src="{{ url_for('static', filename='js/beauty.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/beauty.js') }}?v=8"></script>
+  <script defer src="{{ url_for('static', filename='js/discovery.js') }}?v=8"></script>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="{{ url_for('home') }}">LUNELLE<span>✿</span></a>
-  <nav class="nav">
-    <a href="{{ url_for('home') }}">Beauty assistant</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="{{ url_for('home') }}#explore">Explore products</a>
+    <a href="{{ url_for('home') }}#ingredients">Ingredients</a>
     {% if current_user.is_authenticated %}
-      <a href="{{ url_for('skin_survey') }}">Skin profile</a>
-      <a href="{{ url_for('profile') }}">Profile</a>
+      <a href="{{ url_for('skin_survey') }}">Beauty profile</a>
+      <a href="{{ url_for('profile') }}">Account</a>
       <form class="inline" method="post" action="{{ url_for('logout') }}"><button class="nav-logout" type="submit">Log out</button></form>
     {% else %}
       <a href="{{ url_for('login') }}">Log in</a>
@@ -35,5 +37,40 @@
   {% block content %}{% endblock %}
 </main>
 <footer class="footer">A little more clarity, a little more confidence · © {{ current_year }} LUNELLE</footer>
+
+<!-- Luna is a separate, floating assistant available throughout the site. -->
+<div class="luna-widget" id="lunaWidget">
+  <section class="luna-panel" id="lunaPanel" aria-label="Luna AI chat" aria-hidden="true">
+    <header class="luna-panel-head">
+      <div class="luna-avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5l3.7 11.3L39 20l-11.3 3.7L24 35l-3.7-11.3L9 20l11.3-3.7L24 5z"/><path d="M37 30l1.8 5.2L44 37l-5.2 1.8L37 44l-1.8-5.2L30 37l5.2-1.8L37 30z"/></svg></div>
+      <div class="luna-heading"><strong>Luna</strong><span><i></i> LUNELLE beauty assistant</span></div>
+      <button class="luna-head-button" id="lunaNewChat" type="button" title="New chat" aria-label="Start a new chat">＋</button>
+      <button class="luna-head-button" id="lunaMinimize" type="button" title="Minimise" aria-label="Minimise Luna">—</button>
+      <button class="luna-head-button close" id="lunaClose" type="button" title="Close" aria-label="Close Luna">×</button>
+    </header>
+    <div class="luna-messages" id="lunaMessages" aria-live="polite">
+      <div class="luna-welcome" id="lunaWelcome">
+        <div class="luna-welcome-mark">✧</div>
+        <h3>Hi, I'm Luna.</h3>
+        <p>Ask me about a beauty product, its ingredients, how to use it or what to check before buying.</p>
+        <div class="luna-starters">
+          <button type="button" data-luna-prompt="Explain what a niacinamide serum is used for, its common ingredients and precautions.">Explain niacinamide serum</button>
+          <button type="button" data-luna-prompt="How do SPF and PA ratings work on sunscreen labels?">Understand sunscreen labels</button>
+          <button type="button" data-luna-prompt="Compare vitamin C and niacinamide and explain what to consider when using products containing them.">Compare ingredients</button>
+        </div>
+      </div>
+    </div>
+    <form class="luna-composer" id="lunaForm">
+      <label class="sr-only" for="lunaInput">Message Luna</label>
+      <textarea id="lunaInput" rows="1" maxlength="1200" placeholder="Ask Luna anything..." required></textarea>
+      <button type="submit" id="lunaSend" aria-label="Send message">↑</button>
+    </form>
+    <p class="luna-footnote">Check product labels. Luna provides general information, not medical advice.</p>
+  </section>
+  <button class="luna-launcher" id="lunaLauncher" type="button" aria-label="Open Luna beauty assistant" aria-expanded="false">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4.7 14.3L43 23l-14.3 4.7L24 42l-4.7-14.3L5 23l14.3-4.7L24 4z"/><path d="M38 5l1.7 5.3L45 12l-5.3 1.7L38 19l-1.7-5.3L31 12l5.3-1.7L38 5z"/></svg>
+    <span class="luna-launcher-label">Ask Luna</span>
+  </button>
+</div>
 </body>
 </html>
