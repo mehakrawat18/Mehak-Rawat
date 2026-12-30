@@ -587,7 +587,7 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 /* LUNELLE three-colour palette: Cherry, Almond and Sea Foam */
 :root{
   --cherry:#943131;
-  --almond:#D9BDA6;
+  --almond:#F5DABF;
   --sea-foam:#BAD2DA;
   --powder-blue:#BAD2DA;
   --vintage-wine:#943131;
@@ -625,13 +625,13 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
   color:#943131!important;
 }
 .beauty-hero,.discovery-hero{
-  background:#D9BDA6!important;
+  background:#F5DABF!important;
   color:#943131!important;
 }
 .discovery-card,.survey-card,.auth-card,.welcome-panel,
 .how-steps>div,.prompt-card,.beauty-note,.note-art,
 .lavender-card,.sage-card,.mist-card,.no-results{
-  background:#D9BDA6!important;
+  background:#F5DABF!important;
   border-color:rgba(148,49,49,.28)!important;
   color:#943131!important;
 }
@@ -639,7 +639,7 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 .discovery-card .art-sage,.discovery-card .art-peach,
 .discovery-card .art-rose,.discovery-card .art-blue,
 .discovery-card .art-green{
-  background:#D9BDA6!important;
+  background:#F5DABF!important;
 }
 .discovery-card .product-art-tag,.discovery-card .product-category,
 .discovery-card .product-card-copy h3,.discovery-card .product-card-copy p,
@@ -652,7 +652,7 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 .product-search,.product-search input,.language-control select,
 .chat-composer,.luna-composer,.chat-shell,.chat-main,.chat-sidebar,
 .luna-panel,.chat-messages,.luna-messages{
-  background:#D9BDA6!important;
+  background:#F5DABF!important;
   border-color:rgba(148,49,49,.35)!important;
   color:#943131!important;
 }
@@ -666,7 +666,7 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 .new-chat-button,.luna-starters button,.luna-head-button{
   background:#943131!important;
   border-color:#943131!important;
-  color:#D9BDA6!important;
+  color:#F5DABF!important;
 }
 .button:hover,.hero-cta:hover,.discovery-cta:hover,
 .ingredient-ask:hover,.product-search button:hover{
@@ -687,7 +687,7 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
   color:#943131!important;
 }
 .message-content,.luna-message .bubble,.user-message .message-content{
-  background:#D9BDA6!important;
+  background:#F5DABF!important;
   color:#943131!important;
 }
 .discovery-card .product-bottle,.discovery-card .product-jar{
