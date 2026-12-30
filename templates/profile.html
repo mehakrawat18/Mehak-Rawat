@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% block title %}Profile | LUNELLE{% endblock %}
+{% block content %}
+<section class="content-head">
+  <div class="eyebrow">YOUR LITTLE CORNER</div>
+  <h1>Your profile</h1>
+  <p class="muted">Keep your details up to date.</p>
+</section>
+
+<div class="content-card profile-card">
+  <div class="profile-avatar">✿</div>
+
+  <form method="post" class="form">
+    <label>
+      Your name
+      <input name="name" value="{{ current_user.name }}" required maxlength="80">
+    </label>
+
+    <label>
+      Email address
+      <input value="{{ current_user.email }}" disabled>
+    </label>
+
+    <button class="button" type="submit">Save changes</button>
+  </form>
+
+  <p class="muted tiny">
+    Your account was created {{ current_user.created_at.strftime('%d %B %Y') }}.
+  </p>
+</div>
+{% endblock %}
