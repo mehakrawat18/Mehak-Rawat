@@ -1,8 +1,9 @@
-const CACHE_NAME = "lunelle-static-v1";
+const CACHE_NAME = "lunelle-static-v2";
 const STATIC_ASSETS = [
   "/",
-  "/static/css/style.css",
-  "/static/js/app.js"
+  "/static/css/style.css?v=2",
+  "/static/js/app.js",
+  "/static/js/beauty.js"
 ];
 
 self.addEventListener("install", event => {
@@ -21,7 +22,6 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Cache only static assets. Authenticated pages and form submissions always go to the server.
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
