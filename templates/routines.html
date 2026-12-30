@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+{% block title %}Routines | LUNELLE{% endblock %}
+{% block content %}
+<section class="content-head">
+  <div class="eyebrow">LITTLE THINGS, OFTEN</div>
+  <h1>Your routines</h1>
+  <p class="muted">Build a rhythm that feels kind and realistic.</p>
+</section>
+
+<div class="content-card">
+  <form method="post" class="add-form">
+    <input name="title" maxlength="120" required placeholder="Add a gentle routine...">
+    <button class="button" type="submit">Add +</button>
+  </form>
+
+  <div class="item-list">
+    {% for item in items %}
+    <div class="list-item">
+      <form method="post" action="{{ url_for('toggle_routine', item_id=item.id) }}">
+        <button class="check {{ 'checked' if item.done else '' }}" aria-label="Toggle completion">
+          {{ '✓' if item.done else '' }}
+        </button>
+      </form>
+      <span class="{{ 'completed' if item.done else '' }}">{{ item.title }}</span>
+      <form method="post" action="{{ url_for('delete_routine', item_id=item.id) }}">
+        <button class="delete" aria-label="Delete">×</button>
+      </form>
+    </div>
+    {% else %}
+    <p class="empty">Your list is waiting for its first little routine 🌷</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
