@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+{% block title %}Mood tracker | LUNELLE{% endblock %}
+{% block content %}
+<section class="content-head">
+  <div class="eyebrow">PAUSE AND CHECK IN</div>
+  <h1>How's your heart today?</h1>
+  <p class="muted">Every feeling is welcome here.</p>
+</section>
+
+<div class="content-card mood-card">
+  <form method="post">
+    <div class="mood-options">
+      {% for feeling, emoji in [('Happy','☀️'),('Calm','🌿'),('Okay','🌷'),('Tired','🌙'),('Stressed','🌧️'),('Sad','☁️')] %}
+      <label class="mood-option">
+        <input type="radio" name="feeling" value="{{ feeling }}" required>
+        <span>{{ emoji }}</span>
+        <b>{{ feeling }}</b>
+      </label>
+      {% endfor %}
+    </div>
+
+    <label class="note-label">
+      Anything you'd like to note?
+      <textarea name="note" rows="3" maxlength="300" placeholder="Optional little note..."></textarea>
+    </label>
+
+    <button class="button" type="submit">Save check-in ♡</button>
+  </form>
+</div>
+
+<section class="history">
+  <h2>Recent check-ins</h2>
+  {% for item in history %}
+  <div class="history-row">
+    <b>{{ item.feeling }}</b>
+    <span>{{ item.note or 'A check-in for yourself.' }}</span>
+    <small>{{ item.created_at.strftime('%d %b · %I:%M %p') }}</small>
+  </div>
+  {% else %}
+  <p class="empty">Your mood check-ins will show up here.</p>
+  {% endfor %}
+</section>
+{% endblock %}
