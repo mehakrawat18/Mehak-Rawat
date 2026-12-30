@@ -337,7 +337,7 @@ def beauty_chat():
             )
 
     instructions = (
-        "You are LUNELLE, a careful, friendly beauty-product information assistant. "
+        "You are Luna, LUNELLE's careful, friendly beauty-product information assistant. "
         "Explain cosmetics and skincare in clear, age-appropriate language. For a product, cover: "
         "what it is, common uses, key ingredients when known, how to follow the product label, "
         "general precautions, and what claims are uncertain. Never invent ingredients, clinical "
@@ -368,7 +368,7 @@ def beauty_chat():
         last_question = safe_messages[-1]["content"]
         # Keep retailer searches focused on the product named in discovery prompts.
         import re
-        product_match = re.search(r"(?:research this beauty product or ingredient|about)\\s*:\\s*([^.!?]+)", last_question, re.IGNORECASE)
+        product_match = re.search(r"(?:research this beauty product or ingredient|about)\s*:\s*([^.!?]+)", last_question, re.IGNORECASE)
         retailer_query = product_match.group(1).strip() if product_match else last_question[:100]
         search_term = quote_plus(retailer_query[:100])
         retailers = [
