@@ -525,3 +525,42 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 .routines-page,.survey-page,.auth-page,.content-wrap{
   background-color:#9DB3D3!important;
 }
+
+
+/* LUNELLE product cards: warm cream surfaces with cherry-wine typography */
+.discovery-card{
+  background:#F7F0E5!important;
+  border:1px solid rgba(63,21,33,.22)!important;
+  box-shadow:0 10px 28px rgba(63,21,33,.10)!important;
+}
+.discovery-card .product-art,
+.discovery-card .art-lilac,.discovery-card .art-sage,
+.discovery-card .art-peach,.discovery-card .art-rose,
+.discovery-card .art-blue,.discovery-card .art-green{
+  background:#F7F0E5!important;
+}
+.discovery-card .product-art-tag,
+.discovery-card .product-category,
+.discovery-card .product-card-copy h3,
+.discovery-card .product-card-copy p,
+.discovery-card .product-ask,
+.discovery-card .product-ask:hover{
+  color:#3F1521!important;
+}
+.discovery-card .product-ask{
+  border-top:1px solid rgba(63,21,33,.28)!important;
+  background:transparent!important;
+}
+.discovery-card .product-bottle,
+.discovery-card .product-jar{
+  background:#9DB3D3!important;
+  color:#3F1521!important;
+  border-color:#3F1521!important;
+}
+.discovery-card .product-bottle:before,
+.discovery-card .product-jar:before{
+  background:#3F1521!important;
+}
+.discovery-card .product-lipstick{
+  color:#F7F0E5!important;
+}
