@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Your skin & beauty preferences | LUNELLE{% endblock %}
+{% block content %}
+<section class="survey-page">
+  <div class="survey-heading">
+    <span class="eyebrow">LET'S MAKE THIS YOUR SPACE</span>
+    <h1>A little about your <em>skin.</em></h1>
+    <p>Answer what you know. There are no right or wrong answers, and you can update these preferences later.</p>
+    <div class="survey-progress"><span></span></div>
+    <small>YOUR BEAUTY PROFILE · ABOUT 2 MINUTES</small>
+  </div>
+  <form class="skin-survey-form" method="post">
+    <section class="survey-card">
+      <div class="survey-question"><span>01</span><div><h2>How would you describe your skin type?</h2><p>Choose the option that usually feels closest. You can select “Not sure”.</p></div></div>
+      <div class="skin-type-grid">
+        {% for value, title, desc, photo in [
+          ("Dry","Dry","Often feels tight or needs extra moisture","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"),
+          ("Oily","Oily","Often gets shiny, especially through the day","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"),
+          ("Combination","Combination","Some areas feel oily while others feel dry","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"),
+          ("Normal","Normal","Usually feels fairly balanced and comfortable","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80")
+        ] %}
+        <label class="skin-type-option">
+          <input type="radio" name="skin_type" value="{{ value }}" required {% if profile and profile.skin_type == value %}checked{% endif %}>
+          <span class="skin-photo" style="background-image:url('{{ photo }}')"></span>
+          <strong>{{ title }}</strong><small>{{ desc }}</small>
+        </label>
+        {% endfor %}
+        <label class="survey-choice"><input type="radio" name="skin_type" value="Not sure" required {% if profile and profile.skin_type == 'Not sure' %}checked{% endif %}><span>I'm not sure yet</span></label>
+      </div>
+    </section>
+
+    <section class="survey-card">
+      <div class="survey-question"><span>02</span><div><h2>How does your skin usually feel after cleansing?</h2><p>Think about how it feels once it has dried naturally.</p></div></div>
+      <div class="choice-grid">
+        {% for value in ["Tight or flaky","Shiny","Both dry and shiny","Comfortable","Changes often","Not sure"] %}
+        <label class="survey-choice"><input type="radio" name="skin_feel" value="{{ value }}" required {% if profile and profile.skin_feel == value %}checked{% endif %}><span>{{ value }}</span></label>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="survey-card">
+      <div class="survey-question"><span>03</span><div><h2>Does your skin tend to react to products?</h2><p>This is only about your own experience, not a diagnosis.</p></div></div>
+      <div class="choice-grid">
+        {% for value in ["Often reacts","Sometimes reacts","Rarely reacts","Not sure"] %}
+        <label class="survey-choice"><input type="radio" name="sensitivity" value="{{ value }}" required {% if profile and profile.sensitivity == value %}checked{% endif %}><span>{{ value }}</span></label>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="survey-card">
+      <div class="survey-question"><span>04</span><div><h2>What would you like to learn more about?</h2><p>Select all that interest you. These are learning preferences, not things you need to change.</p></div></div>
+      <div class="choice-grid">
+        {% for value in ["Understanding ingredients","Dryness or hydration","Oiliness and shine","Occasional breakouts","Uneven-looking tone or spots","Sun protection","Makeup and cosmetics","Haircare","Sensitive-skin product labels","General product research"] %}
+        <label class="survey-choice"><input type="checkbox" name="concerns" value="{{ value }}" {% if profile and value in profile.concerns %}checked{% endif %}><span>{{ value }}</span></label>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="survey-card">
+      <div class="survey-question"><span>05</span><div><h2>Are there ingredients or products you already know you avoid?</h2><p>Optional. You can list known allergies or sensitivities, or leave this blank.</p></div></div>
+      <textarea class="survey-textarea" name="allergies" rows="3" maxlength="500" placeholder="Optional — e.g. fragrance, a product ingredient, or “not sure”">{{ profile.allergies if profile else "" }}</textarea>
+      <p class="survey-note">This information helps the app show reminders, but it does not replace advice from a healthcare professional.</p>
+    </section>
+
+    <section class="survey-card">
+      <div class="survey-question"><span>06</span><div><h2>What would you like LUNELLE to help you explore?</h2><p>Choose as many as you like.</p></div></div>
+      <div class="choice-grid">
+        {% for value in ["Skincare","Makeup","Haircare","Body care","Sunscreen","Product comparisons","Ingredient explanations","Where to buy products"] %}
+        <label class="survey-choice"><input type="checkbox" name="interests" value="{{ value }}" {% if profile and value in profile.interests %}checked{% endif %}><span>{{ value }}</span></label>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="survey-card">
+      <div class="survey-question"><span>07</span><div><h2>How familiar are you with skincare routines?</h2><p>We'll keep explanations at a level that feels comfortable.</p></div></div>
+      <div class="choice-grid">
+        {% for value in ["I'm just learning","I know a few basics","I already follow a simple routine","I enjoy learning about ingredients"] %}
+        <label class="survey-choice"><input type="radio" name="routine_level" value="{{ value }}" {% if profile and profile.routine_level == value %}checked{% endif %}><span>{{ value }}</span></label>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="survey-actions"><a class="survey-skip" href="{{ url_for('skip_skin_survey') }}">I'll do this later</a><button class="button" type="submit">Save my preferences <span>↗</span></button></div>
+  </form>
+</section>
+{% endblock %}
