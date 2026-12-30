@@ -1,0 +1,11 @@
+
+{
+  "name": "LUNELLE",
+  "short_name": "LUNELLE",
+  "description": "A little space to bloom.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfaff",
+  "theme_color": "#f1eafb",
+  "icons": []
+}
