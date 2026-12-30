@@ -4,6 +4,8 @@ from flask import Flask, render_template, request, redirect, url_for, flash, jso
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
+from urllib.parse import quote_plus
+from openai import OpenAI
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-this-secret")
@@ -236,6 +238,72 @@ def service_worker():
 @app.get("/health")
 def health():
     return jsonify(status="ok", app="LUNELLE")
+
+
+
+@app.post("/api/chat")
+def beauty_chat():
+    """Answer beauty-product questions without exposing the API key to the browser."""
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        return jsonify(error="The AI assistant is not activated yet. The site owner needs to add OPENAI_API_KEY in the hosting environment settings."), 503
+
+    payload = request.get_json(silent=True) or {}
+    messages = payload.get("messages", [])
+    if not isinstance(messages, list) or not messages:
+        return jsonify(error="Please enter a question first."), 400
+
+    safe_messages = []
+    for item in messages[-8:]:
+        if not isinstance(item, dict) or item.get("role") not in {"user", "assistant"}:
+            continue
+        content = item.get("content", "")
+        if isinstance(content, str) and content.strip():
+            safe_messages.append({"role": item["role"], "content": content.strip()[:1200]})
+    if not safe_messages or safe_messages[-1]["role"] != "user":
+        return jsonify(error="Please send a question to continue."), 400
+
+    instructions = (
+        "You are LUNELLE, a careful, friendly beauty-product information assistant. "
+        "Explain cosmetics and skincare in clear, age-appropriate language. For a product, cover: "
+        "what it is, common uses, key ingredients when known, how to follow the product label, "
+        "general precautions, and what claims are uncertain. Never invent ingredients, clinical "
+        "proof, prices, stock, seller authenticity, or product links. If product details are unclear, "
+        "say so and ask for the exact product name or a photo/ingredient list (do not request personal photos). "
+        "Do not diagnose skin conditions or prescribe treatments. Avoid personalized medical or "
+        "appearance advice; encourage a qualified healthcare professional for persistent irritation, "
+        "allergies, acne concerns, or medication interactions. Mention patch testing and sunscreen "
+        "where relevant, without guaranteeing outcomes. Do not recommend harsh DIY treatments or "
+        "unsafe cosmetic procedures. Be neutral about appearance and never imply someone needs a product. "
+        "When discussing where to buy, say that retailer search links are provided separately and "
+        "availability, price and authenticity must be checked with the seller. Keep answers organized "
+        "with short headings and practical, non-prescriptive guidance."
+    )
+
+    try:
+        client = OpenAI(api_key=api_key)
+        response = client.responses.create(
+            model=os.environ.get("OPENAI_MODEL", "gpt-6.3-astra"),
+            instructions=instructions,
+            tools=[{"type": "web_search"}],
+            input=safe_messages,
+            max_output_tokens=850
+        )
+        answer = (response.output_text or "").strip()
+        if not answer:
+            answer = "I couldn't prepare an answer just now. Please try asking in a different way."
+        last_question = safe_messages[-1]["content"]
+        search_term = quote_plus(last_question[:100])
+        retailers = [
+            {"name": "Nykaa", "url": "https://www.nykaa.com/search/result/?q=" + search_term},
+            {"name": "Tira", "url": "https://www.tirabeauty.com/search?q=" + search_term},
+            {"name": "Amazon India", "url": "https://www.amazon.in/s?k=" + search_term},
+            {"name": "Myntra", "url": "https://www.myntra.com/" + search_term.replace("+", "%20")}
+        ]
+        return jsonify(answer=answer, retailers=retailers)
+    except Exception:
+        app.logger.exception("Beauty assistant request failed")
+        return jsonify(error="The assistant is temporarily unavailable. Please try again in a moment."), 502
 
 @app.cli.command("init-db")
 def init_db():

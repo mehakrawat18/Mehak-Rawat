@@ -1,47 +1,40 @@
-# LUNELLE — A little space to bloom 🌷
+# LUNELLE — AI Beauty Assistant 💜🌿
 
-A pastel self-care and personal progress web app built with Flask, SQLite, HTML, CSS and JavaScript.
+LUNELLE is a Flask web application that helps people learn about beauty and skincare products through an AI chat interface.
 
 ## Features
-- Account registration, login and logout
-- Personal dashboard
-- Daily journal entries
-- Mood check-ins
-- Self-care routines with completion tracking
-- Personal goals with completion tracking
-- Profile name editing
-- Responsive lavender design
-- Service worker registration for basic offline caching of static assets
+- Chat-style beauty product and ingredient Q&A
+- General product uses, how-to-use guidance and precautions
+- Web-assisted answers when the AI service is configured
+- Search links for Indian beauty and shopping retailers (availability and prices are checked on the retailer's website)
+- Responsive lavender and soft sage-green design
+- Existing account/profile pages retained
 
-## Run locally (Windows)
+## Deploy on Render
+1. Connect this GitHub repository to a Render **Web Service**.
+2. Runtime: Python. Build command: `pip install -r requirements.txt`.
+3. Start command: `gunicorn app:app`.
+4. Add `SECRET_KEY` as a private environment variable.
+5. Add `OPENAI_API_KEY` as a private environment variable to activate the AI chat. Never put this key in frontend JavaScript or commit it to GitHub.
+6. Optional: set `OPENAI_MODEL` to a model available to the API project. The default in the app is `gpt-6.3-astra`.
+7. If using PostgreSQL, set `DATABASE_URL` to the database's internal connection URL.
 
-1. Install Python 3.10 or newer.
-2. Open PowerShell in this project folder.
-3. Create a virtual environment:
-   ```powershell
-   py -m venv .venv
-   ```
-4. Activate it:
-   ```powershell
-   .venv\Scripts\Activate.ps1
-   ```
-5. Install packages:
-   ```powershell
-   pip install -r requirements.txt
-   ```
-6. Copy `.env.example` to `.env` and set a private `SECRET_KEY`.
-7. Start the app:
-   ```powershell
-   python app.py
-   ```
-8. Visit http://127.0.0.1:5000
+Render can automatically deploy when changes are pushed to the connected branch. Check the Render Events and Logs to confirm the deploy completed.
 
-The database is created automatically on first run.
+## AI service
+The server calls the OpenAI Responses API. The browser sends chat messages only to the Flask backend; the API key stays on the server. Web search is enabled for current product information. Retailer buttons open search pages rather than claiming a particular listing is in stock.
 
-## GitHub and hosting
+The AI feature requires an API key and API access/billing configured by the account owner. A responsible adult should handle any account setup or billing if needed. Never share the API key in chat or source code.
 
-GitHub Pages only hosts static files. It cannot execute `app.py` or provide Flask sessions/database features. Keep this repository on GitHub, then deploy the Flask app to a Python-compatible host. Set `SECRET_KEY` and `DATABASE_URL` as environment variables in the hosting dashboard. Do not commit `.env`, database files, or user data.
+## Run locally
+```bash
+python -m venv .venv
+# Activate the environment, then:
+pip install -r requirements.txt
+# Set SECRET_KEY and OPENAI_API_KEY in your local environment
+python app.py
+```
+Open http://127.0.0.1:5000.
 
-## Important security note
-
-This is a learning project starter, not a production-ready service. Before hosting publicly, add CSRF protection (for example Flask-WTF), HTTPS, secure cookie settings, rate limiting, email verification and password reset, backups, and a managed production database. Set `FLASK_DEBUG` off in production. Never share your secret key or user passwords.
+## Safety and limitations
+LUNELLE provides general educational information, not dermatological diagnosis or medical advice. Product formulas can change; always check the current packaging and seller information. The app does not verify product authenticity, prices, or stock.
