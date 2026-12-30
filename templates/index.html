@@ -1,41 +1,80 @@
 {% extends "base.html" %}
-{% block title %}LUNELLE | Beauty assistant{% endblock %}
+{% block title %}LUNELLE | Discover beauty with clarity{% endblock %}
 {% block content %}
-<div class="chatgpt-app">
-<aside class="chat-sidebar">
-<a class="sidebar-brand" href="{{ url_for('home') }}">LUNELLE <span>✿</span></a>
-<button class="new-chat-button" id="newChatButton" type="button"><span>＋</span> New chat</button>
-<div class="sidebar-label">EXPLORE</div>
-<button class="sidebar-prompt" type="button" data-prompt="Explain the difference between niacinamide and vitamin C."><span>✧</span> Ingredients guide</button>
-<button class="sidebar-prompt" type="button" data-prompt="How do I choose a sunscreen and understand its SPF?"><span>☼</span> Sunscreen basics</button>
-<button class="sidebar-prompt" type="button" data-prompt="What should I look for in a gentle moisturiser?"><span>♡</span> Product discovery</button>
-<div class="sidebar-bottom"><span class="sidebar-flower">✿</span><p>Your calm corner for beauty questions.</p></div>
-</aside>
-<main class="chat-main">
-<div class="chat-main-top"><div class="mobile-brand">LUNELLE <span>✿</span></div><div class="model-pill">Beauty assistant <span>⌄</span></div></div>
-<section class="chat-workspace">
-<div class="welcome-panel" id="welcomePanel"><div class="welcome-kicker"><span class="kicker-sparkle">✧</span> YOUR PERSONAL BEAUTY SPACE <span class="kicker-sparkle">✧</span></div><div class="welcome-mark">✿</div>
-<h1>What can I help you <em>discover?</em></h1>
-<p>Ask about beauty products, ingredients, how to use them or what to look out for.</p>
-<div class="prompt-grid">
-<button type="button" class="prompt-card" data-prompt="What does niacinamide serum do, and how is it usually used?"><span>✧</span><strong>Understand an ingredient</strong><small>What does niacinamide do?</small></button>
-<button type="button" class="prompt-card" data-prompt="Explain sunscreen, SPF and how to apply it."><span>☼</span><strong>Learn about a product</strong><small>Help me understand sunscreen</small></button>
-<button type="button" class="prompt-card" data-prompt="What should I know about hyaluronic acid in skincare?"><span>❀</span><strong>Explore skincare</strong><small>Tell me about hyaluronic acid</small></button>
-<button type="button" class="prompt-card" data-prompt="What should I check before buying a moisturiser?"><span>♡</span><strong>Shop more thoughtfully</strong><small>What to check in a moisturiser</small></button>
-</div>
-<div class="beauty-note">
-  <div class="note-art"><span class="note-orbit orbit-one"></span><span class="note-orbit orbit-two"></span><span class="note-bottle">✧</span><span class="note-leaf">❋</span></div>
-  <div class="note-copy"><span class="note-label">A LITTLE BEAUTY NOTE</span><strong>Curiosity looks good on you.</strong><p>Discover ingredients, decode labels and find products that make sense for your routine.</p></div>
-  <span class="note-stamp">L ✿</span>
-</div>
-<div class="topic-strip"><span>QUICK CURIOSITY</span><button type="button" data-prompt="What is the difference between a serum and a moisturiser?">Serum vs moisturiser</button><button type="button" data-prompt="What do SPF and PA ratings mean on sunscreen?">SPF & PA ratings</button><button type="button" data-prompt="How can I read a beauty product ingredient list?">Read an ingredient list</button></div>
-</div>
-<div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+<section class="discovery-hero">
+  <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
+  <div class="discovery-hero-copy">
+    <span class="discovery-eyebrow">A LITTLE MORE CLARITY, A LITTLE MORE YOU</span>
+    <h1>Beauty, <em>decoded.</em></h1>
+    <p>Explore beauty products, understand ingredients and make sense of the labels — all in one calm little space.</p>
+    <a class="discovery-cta" href="#explore">Explore products <span>↗</span></a>
+  </div>
+  <div class="hero-still-life" aria-hidden="true">
+    <div class="still-life-orbit orbit-a"></div><div class="still-life-orbit orbit-b"></div>
+    <div class="still-life-bottle bottle-main"><span>l</span><i>serum</i></div>
+    <div class="still-life-bottle bottle-small"><span>✧</span><i>daily care</i></div>
+    <div class="still-life-leaf">✿</div><div class="still-life-sparkle sparkle-a">✧</div><div class="still-life-sparkle sparkle-b">✦</div>
+  </div>
 </section>
-<div class="composer-area"><form class="chat-composer" id="chatForm">
-<label class="sr-only" for="chatInput">Ask LUNELLE a question</label>
-<textarea id="chatInput" rows="1" maxlength="1200" placeholder="Message LUNELLE..." required></textarea>
-<button type="submit" id="sendButton" aria-label="Send message">↑</button>
-</form><p class="chat-disclaimer">LUNELLE can make mistakes. Check product labels and consult a qualified professional for medical concerns.</p></div>
-</main></div>
+
+<section class="product-explorer" id="explore">
+  <div class="explorer-heading">
+    <div><span class="discovery-eyebrow">FIND YOUR NEXT READ</span><h2>Explore beauty products</h2><p>Search a product, ingredient or category to get started.</p></div>
+    <span class="explorer-flower">✿</span>
+  </div>
+  <form class="product-search" id="productSearchForm" role="search">
+    <span aria-hidden="true">⌕</span><label class="sr-only" for="productSearchInput">Search beauty products</label>
+    <input id="productSearchInput" type="search" placeholder="Try “niacinamide serum” or “sunscreen”" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <div class="category-filters" aria-label="Filter by category">
+    <button type="button" class="category-chip active" data-category="All">All</button>
+    <button type="button" class="category-chip" data-category="Skincare">Skincare</button>
+    <button type="button" class="category-chip" data-category="Makeup">Makeup</button>
+    <button type="button" class="category-chip" data-category="Haircare">Haircare</button>
+    <button type="button" class="category-chip" data-category="Body care">Body care</button>
+  </div>
+  <div class="product-results-heading"><strong id="resultsTitle">Popular product searches</strong><span id="resultsCount">Explore a topic</span></div>
+  <div class="discovery-grid" id="discoveryGrid">
+    <article class="discovery-card" data-category="Skincare" data-search="niacinamide serum ingredient skincare">
+      <div class="product-art art-lilac"><span class="product-bottle">N</span><span class="product-art-tag">INGREDIENT GUIDE</span></div>
+      <div class="product-card-copy"><span class="product-category">SKINCARE · SERUM</span><h3>Niacinamide serum</h3><p>Explore common uses, ingredient labels and product directions.</p><button type="button" class="product-ask" data-ask="Explain niacinamide serum: what it is used for, key ingredients to look for, how to follow product directions and important precautions.">Explore with Luna <span>↗</span></button></div>
+    </article>
+    <article class="discovery-card" data-category="Skincare" data-search="sunscreen spf pa sun protection">
+      <div class="product-art art-sage"><span class="product-bottle bottle-sun">☼</span><span class="product-art-tag">SUN PROTECTION</span></div>
+      <div class="product-card-copy"><span class="product-category">SKINCARE · SUN CARE</span><h3>Sunscreen</h3><p>Understand SPF, PA ratings, labels and application directions.</p><button type="button" class="product-ask" data-ask="Explain sunscreen labels, SPF and PA ratings, how to follow application directions and common precautions.">Explore with Luna <span>↗</span></button></div>
+    </article>
+    <article class="discovery-card" data-category="Skincare" data-search="moisturiser moisturizer hydration cream">
+      <div class="product-art art-peach"><span class="product-jar">✧</span><span class="product-art-tag">DAILY CARE</span></div>
+      <div class="product-card-copy"><span class="product-category">SKINCARE · MOISTURISER</span><h3>Moisturiser</h3><p>Learn about common moisturising ingredients and product formats.</p><button type="button" class="product-ask" data-ask="Explain moisturisers, common ingredients, how to use them according to product directions and what precautions to check.">Explore with Luna <span>↗</span></button></div>
+    </article>
+    <article class="discovery-card" data-category="Makeup" data-search="lipstick makeup matte satin gloss">
+      <div class="product-art art-rose"><span class="product-lipstick">L</span><span class="product-art-tag">MAKEUP GUIDE</span></div>
+      <div class="product-card-copy"><span class="product-category">MAKEUP · LIP</span><h3>Lipstick</h3><p>Compare finishes, formula types, ingredients and label details.</p><button type="button" class="product-ask" data-ask="Explain lipstick formula types, common ingredients, finishes and basic product precautions.">Explore with Luna <span>↗</span></button></div>
+    </article>
+    <article class="discovery-card" data-category="Skincare" data-search="hyaluronic acid serum hydration ingredient">
+      <div class="product-art art-blue"><span class="product-bottle">H₂O</span><span class="product-art-tag">INGREDIENT GUIDE</span></div>
+      <div class="product-card-copy"><span class="product-category">SKINCARE · INGREDIENT</span><h3>Hyaluronic acid</h3><p>Discover what this commonly used ingredient does in formulations.</p><button type="button" class="product-ask" data-ask="Explain hyaluronic acid in beauty products, common uses, how it appears in formulas and precautions.">Explore with Luna <span>↗</span></button></div>
+    </article>
+    <article class="discovery-card" data-category="Haircare" data-search="conditioner haircare ingredients hair conditioner">
+      <div class="product-art art-green"><span class="product-jar">✿</span><span class="product-art-tag">HAIRCARE GUIDE</span></div>
+      <div class="product-card-copy"><span class="product-category">HAIRCARE · CONDITIONER</span><h3>Conditioner</h3><p>Understand conditioner types, common ingredients and directions.</p><button type="button" class="product-ask" data-ask="Explain hair conditioner types, common ingredients, how to follow product directions and precautions.">Explore with Luna <span>↗</span></button></div>
+    </article>
+  </div>
+  <div class="no-results" id="noProductResults" hidden><span>✧</span><h3>No guide found for that search yet.</h3><p>Ask Luna to research the exact product or brand name.</p><button type="button" id="askSearchWithLuna">Ask Luna about this</button></div>
+  <p class="catalog-note">These are discovery guides, not endorsements of specific brands. For exact product details, share the full product name with Luna and check the manufacturer's label.</p>
+</section>
+
+<section class="ingredient-section" id="ingredients">
+  <div class="ingredient-copy"><span class="discovery-eyebrow">A LITTLE INGREDIENT KNOW-HOW</span><h2>Get to know what's <em>inside.</em></h2><p>Beauty labels can feel confusing. Start with a simple explanation of popular ingredients, what they are commonly used for and what to check before choosing a product.</p><button type="button" class="ingredient-ask" data-ask="Give me a beginner-friendly guide to reading beauty product ingredient lists. Explain what ingredients lists can and cannot tell me.">Learn how to read labels <span>↗</span></button></div>
+  <div class="ingredient-pills"><span>Niacinamide</span><span>Hyaluronic acid</span><span>Vitamin C</span><span>Glycerin</span><span>Ceramides</span><span>Salicylic acid</span><span>SPF filters</span><span>Panthenol</span></div>
+</section>
+
+<section class="how-lunelle-works">
+  <span class="discovery-eyebrow">A SIMPLE WAY TO EXPLORE</span><h2>Search. Understand. Compare.</h2>
+  <div class="how-steps"><div><b>01</b><span>⌕</span><h3>Find a product</h3><p>Search by product name, category or ingredient.</p></div><div><b>02</b><span>✧</span><h3>Ask Luna</h3><p>Get a clear explanation and ask follow-up questions.</p></div><div><b>03</b><span>↗</span><h3>Explore retailers</h3><p>Open retailer searches and verify current product details.</p></div></div>
+</section>
+<script>
+window.LUNELLE_DISCOVERY = true;
+</script>
 {% endblock %}
