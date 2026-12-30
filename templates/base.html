@@ -7,10 +7,10 @@
   <meta name="description" content="LUNELLE — explore beauty products, understand ingredients and ask Luna, your beauty AI assistant.">
   <title>{% block title %}LUNELLE | Beauty, made clearer{% endblock %}</title>
   <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=10">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=11">
   <script defer src="{{ url_for('static', filename='js/app.js') }}?v=11"></script>
-  <script defer src="{{ url_for('static', filename='js/beauty.js') }}?v=10"></script>
-  <script defer src="{{ url_for('static', filename='js/discovery.js') }}?v=10"></script>
+  <script defer src="{{ url_for('static', filename='js/beauty.js') }}?v=11"></script>
+  <script defer src="{{ url_for('static', filename='js/discovery.js') }}?v=11"></script>
 </head>
 <body>
 <header class="topbar">
@@ -26,7 +26,6 @@
       <a href="{{ url_for('login') }}">Log in</a>
     {% endif %}
   </nav>
-  <label class="language-control" aria-label="Translate website"><span>文</span><select id="siteLanguage" aria-label="Website language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select></label>
 </header>
 <main class="page">
   {% with messages = get_flashed_messages(with_categories=true) %}
