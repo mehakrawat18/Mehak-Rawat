@@ -26,7 +26,7 @@
       <a href="{{ url_for('login') }}">Log in</a>
     {% endif %}
   </nav>
-  <label class="language-control" aria-label="Translate website"><span>文</span><select id="siteLanguage" aria-label="Website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select></label>
+  <label class="language-control" aria-label="Translate website"><span>文</span><select id="siteLanguage" aria-label="Website language"><option value="en" selected>English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select></label>
 </header>
 <main class="page">
   {% with messages = get_flashed_messages(with_categories=true) %}
