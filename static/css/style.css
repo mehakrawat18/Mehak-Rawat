@@ -516,3 +516,12 @@ body{color:#3F1521!important}
 @media(max-width:760px){
   .topbar,.nav{background:#9DB3D3!important}
 }
+
+
+/* Exact reference-image powder blue for every LUNELLE page background */
+:root{--powder-blue:#9DB3D3;--vintage-wine:#3F1521}
+html,body,body>main,main,.page,.page-wrapper,.site-main,
+.dashboard-page,.profile-page,.journal-page,.mood-page,.goals-page,
+.routines-page,.survey-page,.auth-page,.content-wrap{
+  background-color:#9DB3D3!important;
+}
