@@ -734,3 +734,19 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
 .auth-wrap.signup-page .signup-editorial .editorial-photo-main img{
   opacity:0!important;
 }
+
+
+/* Signup repair: keep the hero image above the section background and remove
+   the broken header brand mark on the create-account route. */
+.signup-route .topbar .brand{display:none!important}
+.signup-route .topbar{justify-content:flex-end!important}
+.auth-wrap.signup-page .signup-editorial{z-index:0!important;pointer-events:none!important}
+.auth-wrap.signup-page .signup-editorial::after{z-index:1!important}
+.auth-wrap.signup-page .signup-editorial .editorial-photo-main{z-index:0!important;background-image:none!important}
+.auth-wrap.signup-page .signup-editorial .editorial-photo-main img{
+  opacity:1!important;visibility:visible!important;position:absolute!important;
+  inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:43% 38%!important;
+  filter:brightness(.78) saturate(.84) contrast(1.04)!important;
+}
+.auth-wrap.signup-page .auth-card{z-index:2!important}
