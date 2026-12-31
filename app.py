@@ -1,6 +1,6 @@
 import os
-from datetime import datetime, date
-from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_from_directory
+from datetime import datetime, date, timedelta
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_from_directory, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -9,6 +9,15 @@ from openai import OpenAI
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-this-secret")
+# Keep authenticated sessions across browser restarts, while allowing explicit logout.
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=365)
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("RENDER") == "true"
+app.config["REMEMBER_COOKIE_DURATION"] = timedelta(days=365)
+app.config["REMEMBER_COOKIE_HTTPONLY"] = True
+app.config["REMEMBER_COOKIE_SAMESITE"] = "Lax"
+app.config["REMEMBER_COOKIE_SECURE"] = os.environ.get("RENDER") == "true"
 database_url = os.environ.get("DATABASE_URL", "sqlite:///lunelle.db")
 if database_url.startswith("postgres://"):
     database_url = database_url.replace("postgres://", "postgresql://", 1)
@@ -77,7 +86,8 @@ def load_user(user_id):
 
 @app.before_request
 def require_login_for_site_features():
-    """Keep all LUNELLE features behind authentication."""
+    """Keep all LUNELLE features behind authentication and persist signed-in sessions."""
+    session.permanent = True
     public_endpoints = {"login", "signup", "health", "service_worker", "static"}
     endpoint = request.endpoint
     if endpoint is None or endpoint in public_endpoints:
@@ -111,7 +121,7 @@ def signup():
             user = User(name=name, email=email, password_hash=generate_password_hash(password))
             db.session.add(user)
             db.session.commit()
-            login_user(user)
+            login_user(user, remember=True)
             flash("Your account is ready. Let's personalise your beauty space!", "success")
             return redirect(url_for("skin_survey"))
     return render_template("auth.html", mode="signup")
@@ -125,8 +135,8 @@ def login():
         password = request.form.get("password", "")
         user = User.query.filter_by(email=email).first()
         if user and check_password_hash(user.password_hash, password):
-            remember_device = request.form.get("remember_device") == "on"
-            login_user(user, remember=remember_device)
+            # Always remember this account across browser restarts until the user logs out.
+            login_user(user, remember=True)
             if not SkinProfile.query.filter_by(user_id=user.id).first():
                 return redirect(url_for("skin_survey"))
             return redirect(url_for("home"))
