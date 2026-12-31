@@ -14,9 +14,15 @@
         <input name="name" autocomplete="name" required maxlength="80" placeholder="What should we call you?">
       </label>
       {% endif %}
+      {% if mode == 'signup' %}
       <label>Email address
-        <input type="email" name="email" autocomplete="{{ 'username' if mode != 'signup' else 'email' }}" required placeholder="Enter your email address">
+        <input type="email" name="email" autocomplete="email" required placeholder="Enter your email address">
       </label>
+      {% else %}
+      <label>Email address or username
+        <input type="text" name="email" autocomplete="username" required placeholder="Enter your email address or username">
+      </label>
+      {% endif %}
       <label>Password
         <span class="password-field">
           <input id="auth-password" type="password" name="password" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" required minlength="{{ 8 if mode == 'signup' else 1 }}" placeholder="Enter your password">
