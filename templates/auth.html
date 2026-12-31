@@ -2,18 +2,9 @@
 {% block title %}{{ 'Create account' if mode == 'signup' else 'Log in' }} | LUNELLE{% endblock %}
 {% block content %}
 <section class="auth-wrap {{ 'signup-page' if mode == 'signup' else 'login-page' }}">
-  {% if mode == 'signup' %}
-  <div class="auth-art">
-    <div class="moon">☾</div>
-    <p>Take a breath.<br>You're right where<br>you need to be.</p>
-    <span>✧</span>
-  </div>
-  {% endif %}
   <div class="auth-card">
     {% if mode == 'signup' %}
-    <div class="eyebrow">WELCOME TO YOUR LITTLE SPACE</div>
-    <h1>Let’s begin.</h1>
-    <p class="muted">Create an account to keep your little world in one place.</p>
+    <h1>Create account</h1>
     {% else %}
     <h1>Log in</h1>
     {% endif %}
@@ -33,10 +24,12 @@
         {{ 'Create my account' if mode == 'signup' else 'Log in' }}
       </button>
     </form>
+    {% if mode != 'signup' %}
     <p class="switch-auth">
-      {{ 'Already have an account?' if mode == 'signup' else 'Don’t have an account?' }}
-      <a href="{{ url_for('login' if mode == 'signup' else 'signup') }}">{{ 'Log in' if mode == 'signup' else 'Sign up' }}</a>
+      Don’t have an account?
+      <a href="{{ url_for('signup') }}">Sign up</a>
     </p>
+    {% endif %}
   </div>
 </section>
 {% endblock %}
