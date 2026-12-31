@@ -2,23 +2,6 @@
 {% block title %}{{ 'Create account' if mode == 'signup' else 'Log in' }} | LUNELLE{% endblock %}
 {% block content %}
 <section class="auth-wrap {{ 'signup-page' if mode == 'signup' else 'login-page' }}">
-  {% if mode == 'signup' %}
-  <div class="signup-visual" aria-label="LUNELLE beauty and makeup imagery">
-    <div class="signup-visual-brand">
-      <img src="{{ url_for('static', filename='images/lunelle-logo.svg') }}" alt="LUNELLE">
-    </div>
-    <div class="signup-photo-main">
-      <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88" alt="Beauty portrait model">
-    </div>
-    <div class="signup-photo-product">
-      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=650&q=85" alt="Makeup and beauty products">
-    </div>
-    <div class="signup-photo-detail">
-      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=650&q=85" alt="Makeup brushes and cosmetics">
-    </div>
-    <span class="signup-visual-caption">BEAUTY · CARE · CONFIDENCE</span>
-  </div>
-  {% endif %}
   <div class="auth-card">
     {% if mode == 'signup' %}
     <h1>Create account</h1>
