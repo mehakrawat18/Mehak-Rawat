@@ -821,3 +821,26 @@ body{background:var(--ivory);color:var(--espresso)}
  .auth-wrap.signup-page .signup-editorial{height:370px!important;min-height:370px!important}
  .auth-wrap.signup-page .stilllife-products{gap:18px!important;height:100px!important}
 }
+
+/* Replace the CSS-drawn product props with the user's supplied beauty campaign image */
+.auth-wrap.signup-page .signup-editorial-feature{
+ position:absolute!important;z-index:4!important;left:clamp(18px,3vw,42px)!important;
+ bottom:28px!important;width:min(390px,calc(100% - 36px))!important;
+ margin:0!important;overflow:hidden!important;border-radius:18px!important;
+ border:1px solid rgba(255,220,230,.3)!important;
+ background:rgba(28,7,15,.82)!important;
+ box-shadow:0 20px 50px rgba(0,0,0,.42)!important;
+}
+.auth-wrap.signup-page .signup-editorial-feature img{
+ display:block!important;width:100%!important;height:auto!important;
+ max-height:300px!important;object-fit:cover!important;object-position:center 36%!important;
+}
+.auth-wrap.signup-page .signup-editorial-feature figcaption{
+ padding:10px 14px!important;color:#f5dce4!important;
+ font-size:10px!important;letter-spacing:.2em!important;font-weight:700!important;
+}
+.auth-wrap.signup-page .signup-editorial-feature figcaption span{color:#d9a9b8!important}
+@media(max-width:760px){
+ .auth-wrap.signup-page .signup-editorial-feature{left:14px!important;bottom:14px!important;width:min(340px,calc(100% - 28px))!important}
+ .auth-wrap.signup-page .signup-editorial-feature img{max-height:210px!important}
+}
