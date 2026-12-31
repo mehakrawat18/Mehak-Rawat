@@ -723,3 +723,14 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
   background:linear-gradient(110deg,#650D2B,#941B40)!important;
   border-color:#941B40!important;
 }
+
+
+/* Use the user's supplied Korean beauty portrait as the signup hero image.
+   The matching image asset belongs at static/images/lunelle-kbeauty-model.webp. */
+.auth-wrap.signup-page .signup-editorial .editorial-photo-main{
+  background-image:url('/static/images/lunelle-kbeauty-model.webp')!important;
+  background-size:cover!important;background-position:center 38%!important;
+}
+.auth-wrap.signup-page .signup-editorial .editorial-photo-main img{
+  opacity:0!important;
+}
