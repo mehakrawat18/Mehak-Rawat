@@ -362,3 +362,51 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
 @media(max-width:700px){.topbar .brand img{width:70px;height:60px}}
 
 
+
+/* LUNELLE Cherry Noir palette */
+:root{--lunelle-black:#171316;--lunelle-cherry:#8F1238;--lunelle-cream:#F5E9E9;--lunelle-rose:#D8A9B8;--lunelle-wine:#5A3444}
+html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,.auth-page,.chatgpt-app,.chat-main{background:var(--lunelle-cream)!important;color:var(--lunelle-black)!important}
+.topbar,.footer,.assistant-section,.chat-shell,.chat-main,.product-explorer,.how-lunelle-works,.chat-main-top{background:var(--lunelle-black)!important;color:var(--lunelle-cream)!important;border-color:var(--lunelle-wine)!important}
+.topbar .nav a,.topbar .nav-logout,.topbar .brand,.topbar .language-control,.topbar .language-control select{color:var(--lunelle-cream)!important}
+.beauty-hero,.discovery-hero,.how-section,.ingredient-section{background:linear-gradient(135deg,#F5E9E9 0%,#EBD8DE 55%,#D8A9B8 100%)!important}
+.beauty-hero h1,.discovery-hero h1,.assistant-intro h2,.section-heading h2,.explorer-heading h2,.ingredient-copy h2,.how-lunelle-works h2,.product-card-copy h3,.how-steps h3,.survey-heading h1,.auth-card h1,.welcome-panel h1,.luna-welcome h3{color:var(--lunelle-black)!important}
+.beauty-hero h1 em,.discovery-hero h1 em,.survey-heading h1 em,.welcome-panel h1 em,.ingredient-copy h2 em,.eyebrow,.section-kicker,.section-heading>span,.discovery-eyebrow,.note-label,.welcome-kicker{color:var(--lunelle-cherry)!important}
+.button,.hero-cta,.discovery-cta,.ingredient-ask,.product-search button,.no-results button,.chat-composer button,.luna-composer button,.luna-launcher,.category-chip.active,.category-chip:hover,.luna-starters button,.luna-head-button,.auth-wrap .auth-card .button{background:var(--lunelle-cherry)!important;border-color:var(--lunelle-cherry)!important;color:#fff!important}
+.button:hover,.hero-cta:hover,.discovery-cta:hover,.ingredient-ask:hover,.product-search button:hover,.no-results button:hover,.auth-wrap .auth-card .button:hover{background:var(--lunelle-wine)!important;border-color:var(--lunelle-wine)!important}
+.discovery-card,.survey-card,.auth-card,.how-card,.lavender-card,.sage-card,.mist-card,.prompt-card,.beauty-note,.note-art,.no-results,.how-steps>div{background:#FFF9F8!important;border-color:#E7CDD5!important;color:var(--lunelle-black)!important}
+.product-search,.chat-composer,.luna-composer,.language-control,.model-pill,.new-chat-button,.category-chip,.luna-starters button,.luna-head-button,.auth-card .form input,.survey-textarea{background:#FFFCFB!important;border-color:#D8A9B8!important;color:var(--lunelle-black)!important}
+.product-search input,.chat-composer textarea,.luna-composer textarea,.auth-card .form input,.language-control select,.survey-textarea{color:var(--lunelle-black)!important}
+.product-search input::placeholder,.chat-composer textarea::placeholder,.luna-composer textarea::placeholder,.auth-card .form input::placeholder{color:#80616D!important}
+.chat-top,.luna-panel-head,.chat-sidebar,.chat-main-top{background:#EBD8DE!important;border-color:#D8A9B8!important;color:var(--lunelle-black)!important}
+.bot-avatar,.message-avatar,.welcome-mark,.luna-avatar,.luna-welcome-mark,.sidebar-flower,.prompt-card>span,.note-bottle,.product-bottle,.product-jar{background:#D8A9B8!important;color:var(--lunelle-wine)!important;border-color:#B77C91!important}
+.message-content,.user-message .message-content,.luna-message .bubble,.luna-message.user .bubble{background:#F0DDE2!important;color:var(--lunelle-black)!important}
+.chatgpt-app{background:radial-gradient(ellipse at 75% 18%,rgba(216,169,184,.42),transparent 36%),var(--lunelle-cream)!important}
+.welcome-panel:before{background:radial-gradient(circle,rgba(216,169,184,.65),transparent 70%)!important}
+.welcome-panel:after{background:radial-gradient(circle,rgba(143,18,56,.12),transparent 70%)!important}
+.prompt-card:hover,.category-chip:hover,.luna-starters button:hover,.topic-strip button:hover{background:#F0DDE2!important;border-color:#D8A9B8!important;color:var(--lunelle-black)!important}
+.beauty-note{background:linear-gradient(105deg,#F0DDE2,#FFF9F8)!important}
+.note-stamp{border-color:#D8A9B8!important;color:var(--lunelle-cherry)!important}
+.topic-strip button{background:#FFFCFB!important;border-color:#E7CDD5!important;color:var(--lunelle-wine)!important}
+.survey-progress{background:#E7CDD5!important}.survey-progress span{background:var(--lunelle-cherry)!important}
+.skin-type-option,.survey-choice{background:#FFFCFB!important;border-color:#E7CDD5!important;color:var(--lunelle-black)!important}
+.skin-type-option:has(input:checked),.survey-choice:has(input:checked){background:#F0DDE2!important;border-color:var(--lunelle-cherry)!important;color:var(--lunelle-black)!important}
+.skin-type-option input,.survey-choice input{accent-color:var(--lunelle-cherry)!important}
+.flash{background:#F0DDE2!important;color:var(--lunelle-black)!important}
+.luna-messages{background:linear-gradient(145deg,#FFF9F8,#F0DDE2)!important}
+.luna-retailers a,.retailer-links a{background:#F0DDE2!important;color:var(--lunelle-cherry)!important}
+.product-bottle,.product-jar,.still-life-bottle{border-color:#D8A9B8!important}
+.auth-wrap{background:var(--lunelle-cream)!important;color:var(--lunelle-black)!important;border-color:#E7CDD5!important}
+.auth-wrap .auth-art{background:linear-gradient(145deg,var(--lunelle-black),var(--lunelle-wine))!important;color:var(--lunelle-cream)!important}
+.auth-wrap .auth-art p,.auth-wrap .auth-art .moon,.auth-wrap .auth-art>span{color:var(--lunelle-rose)!important}
+.auth-wrap .auth-card{background:#FFF9F8!important;color:var(--lunelle-black)!important;border-color:#E7CDD5!important;box-shadow:0 18px 55px rgba(90,52,68,.13)!important}
+.auth-wrap .auth-card h1,.auth-wrap .auth-card .eyebrow,.auth-wrap .auth-card .muted,.auth-wrap .auth-card label,.auth-wrap .auth-card .switch-auth{color:var(--lunelle-black)!important}
+.auth-wrap .auth-card .form input{background:#FFFCFB!important;color:var(--lunelle-black)!important;border-color:#D8A9B8!important}
+.auth-wrap .auth-card .form input:focus{outline:2px solid rgba(143,18,56,.18)!important;border-color:var(--lunelle-cherry)!important}
+.auth-wrap a,.auth-wrap a:visited,.auth-wrap a:hover,.auth-wrap .switch-auth a,.auth-wrap .auth-card a,.auth-wrap .password-toggle{color:var(--lunelle-cherry)!important}
+.auth-wrap .remember-device{color:var(--lunelle-black)!important}.auth-wrap .remember-device input{accent-color:var(--lunelle-cherry)!important}
+.skin-summary-card{background:#FFF9F8!important;border-color:#E7CDD5!important;color:var(--lunelle-black)!important}
+.skin-summary-card h1,.skin-summary-detail h2,.skin-guide-section h2,.skin-guide-tip strong{color:var(--lunelle-black)!important}
+.skin-summary-type,.skin-summary-tags span,.skin-summary-note,.skin-guide-tip{background:#F0DDE2!important;border-color:#E7CDD5!important;color:var(--lunelle-wine)!important}
+.skin-summary-type strong,.skin-summary-actions .button,.skin-summary-edit{color:var(--lunelle-cherry)!important}
+.skin-summary-actions .button{background:var(--lunelle-cherry)!important;color:#fff!important}
+@media(max-width:760px){.topbar,.nav{background:var(--lunelle-black)!important}}
