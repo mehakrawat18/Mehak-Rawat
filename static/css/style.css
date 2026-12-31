@@ -964,3 +964,46 @@ input:focus,textarea:focus,select:focus{
  .auth-wrap.signup-page,.auth-wrap.login-page{min-height:calc(100vh - 120px)!important;padding:20px 12px!important}
  .auth-wrap.signup-page .auth-card,.auth-wrap.login-page .auth-card{padding:28px 22px!important}
 }
+
+
+/* LUNELLE strict monochrome-white mode: remove every decorative colour */
+html,body,.page,.topbar,.footer,main,section,article,aside,header,footer,
+.auth-wrap,.auth-card,.signup-editorial,.beauty-hero,.discovery-hero,
+.ingredient-section,.how-section,.how-lunelle-works,.product-explorer,
+.assistant-section,.survey-page,.skin-summary-page,.content-card,.content-head,
+.chatgpt-app,.chat-main,.chat-sidebar,.chat-shell,.chat-top,.chat-main-top,
+.luna-panel,.luna-panel-head,.luna-messages,.luna-composer,.luna-launcher,
+.discovery-card,.how-card,.prompt-card,.beauty-note,.survey-card,.product-card,
+.how-steps>div,.note-art,.product-art,.lavender-card,.sage-card,.mist-card,
+.ingredient-pills span,.product-search,.search-box,.language-control,
+.category-chip,.suggestion-chip,.sidebar-prompt,.model-pill,.flash,
+.skin-type-option,.survey-choice,.skin-summary-type,.skin-guide-tip,
+.profile-avatar,.survey-progress,.survey-progress span{
+ background:#fff!important;background-image:none!important;color:#111!important;
+ border-color:#e6e6e6!important;box-shadow:none!important;
+}
+body *:not(img):not(video):not(canvas):not(iframe):not(svg):not(path){color:#111!important}
+a,.nav a,.brand,.nav-logout,.footer a,.beauty-hero h1 em,.discovery-hero h1 em,
+.product-art-tag,.product-category,.discovery-eyebrow,.eyebrow,.section-kicker,
+.section-heading>span,.luna-heading span,.luna-footnote{color:#111!important}
+button,.button,.hero-cta,.discovery-cta,.ingredient-ask,.product-search button,
+.chat-composer button,.luna-launcher,.auth-card button,.nav-logout,.luna-head-button{
+ background:#fff!important;background-image:none!important;color:#111!important;
+ border:1px solid #d8d8d8!important;box-shadow:none!important;
+}
+button:hover,.button:hover,.hero-cta:hover,.discovery-cta:hover,.ingredient-ask:hover,
+.product-search button:hover,.chat-composer button:hover,.luna-launcher:hover{
+ background:#f5f5f5!important;color:#111!important;border-color:#cfcfcf!important;transform:none!important;
+}
+input,textarea,select,.form input,.form select,.form textarea,.auth-card input,
+.chat-composer textarea,.luna-composer textarea,.survey-textarea{
+ background:#fff!important;color:#111!important;border:1px solid #d8d8d8!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:#777!important}
+.category-chip.active,.category-chip:hover,.suggestion-chip:hover,
+.skin-type-option:has(input:checked),.survey-choice:has(input:checked){
+ background:#f5f5f5!important;color:#111!important;border-color:#d0d0d0!important;
+}
+.hero-glow,.hero-glow-one,.hero-glow-two,.hero-still-life,.hero-orbit,
+.still-life-orbit,.still-life-sparkle{display:none!important}
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
