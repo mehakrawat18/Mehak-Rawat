@@ -410,3 +410,16 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
 .skin-summary-type strong,.skin-summary-actions .button,.skin-summary-edit{color:var(--lunelle-cherry)!important}
 .skin-summary-actions .button{background:var(--lunelle-cherry)!important;color:#fff!important}
 @media(max-width:760px){.topbar,.nav{background:var(--lunelle-black)!important}}
+
+/* Cherry Noir create-account page refinement */
+.auth-wrap.signup-page{background:#F5E9E9!important;color:#171316!important}
+.auth-wrap.signup-page .auth-card{background:#FFF9F8!important;border:1px solid #E7CDD5!important;box-shadow:0 20px 60px rgba(90,52,68,.16)!important}
+.auth-wrap.signup-page .auth-card h1,.auth-wrap.signup-page .auth-card label{color:#171316!important}
+.auth-wrap.signup-page .auth-card .form input{background:#FFFCFB!important;color:#171316!important;border:1px solid #D8A9B8!important}
+.auth-wrap.signup-page .auth-card .form input::placeholder{color:#80616D!important}
+.auth-wrap.signup-page .auth-card .form input:focus{border-color:#8F1238!important;outline:2px solid rgba(143,18,56,.16)!important}
+.auth-wrap.signup-page .auth-card .button{background:#8F1238!important;border-color:#8F1238!important;color:#fff!important}
+.auth-wrap.signup-page .auth-card .button:hover{background:#5A3444!important;border-color:#5A3444!important}
+.auth-wrap.signup-page .auth-card a,.auth-wrap.signup-page .auth-card .password-toggle{color:#8F1238!important}
+.auth-wrap.signup-page .password-toggle:hover{background:#F0DDE2!important}
+.auth-wrap.signup-page .password-toggle:focus-visible{outline:2px solid #8F1238!important}
