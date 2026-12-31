@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
-:root{--lavender:#BFD6E8;--sage:#DCEAF3;--mist:#EAF1F6;--mint:#DCEAF3;--plum:#762F35;--muted:#76666A;--white:#fff;--line:#D7E3EC;--shadow:0 18px 55px rgba(87,43,49,.12)}
+:root{--lavender:#E8C9B9;--sage:#F5DABF;--mist:#FFF8F2;--mint:#F5DABF;--plum:#92263E;--muted:#49332F;--white:#FFF8F2;--line:#E8C9B9;--shadow:0 18px 55px rgba(73,51,47,.12);--cherry:#92263E;--cream:#F5DABF;--ivory:#FFF8F2;--espresso:#49332F;--nude:#E8C9B9}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:#F3F6F9;color:var(--plum);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6}
@@ -693,3 +693,58 @@ html,body,body>main,main,.page,.page-wrapper,.site-main,
 .discovery-card .product-bottle,.discovery-card .product-jar{
   background:#BAD2DA!important;color:#943131!important;
 }
+
+
+/* LUNELLE — Cherry Cream palette */
+body{background:var(--ivory);color:var(--espresso)}
+.topbar{background:rgba(255,248,242,.96);border-color:var(--nude)}
+.brand,.sidebar-brand,.mobile-brand{color:var(--cherry)}
+.brand span,.sidebar-brand span,.mobile-brand span{color:var(--nude)}
+.nav a:hover,.nav-logout:hover{color:var(--cherry)}
+.beauty-hero{background:radial-gradient(ellipse at 18% 35%,rgba(232,201,185,.55),transparent 42%),radial-gradient(ellipse at 82% 65%,rgba(245,218,191,.7),transparent 43%),var(--ivory)}
+.beauty-hero h1,.assistant-intro h2,.section-heading h2,.how-card h3,.survey-heading h1{color:var(--cherry)}
+.beauty-hero h1 em,.survey-heading h1 em{color:#B66A78}
+.button,.hero-cta{background:var(--cherry);box-shadow:0 8px 22px rgba(146,38,62,.18)}
+.button:hover,.hero-cta:hover{background:#742035}
+.assistant-section,.chat-shell,.chat-composer,.footer{background:var(--ivory)}
+.chat-top,.how-section,.flash{background:var(--cream)}
+.bot-avatar,.message-avatar{background:var(--nude);color:var(--cherry)}
+.message-content{background:#F8E8DC;color:var(--espresso)}
+.user-message .message-content{background:var(--nude);color:var(--espresso)}
+.chat-composer,.chat-shell{border-color:var(--nude)}
+.chat-composer:focus-within{border-color:var(--cherry);box-shadow:0 0 0 3px rgba(146,38,62,.10)}
+.chat-composer button{background:var(--cherry)}
+.chat-composer button:hover{background:#742035}
+.retailer-links a,.suggestion-chip:hover{background:var(--cream);color:var(--cherry)}
+.suggestion-chip{border-color:var(--nude);color:var(--espresso)}
+.how-card{background:var(--cream)}
+.lavender-card,.sage-card,.mist-card{background:var(--cream)}
+.footer{border-color:var(--nude);color:#806B66}
+.chatgpt-app{background:radial-gradient(ellipse at 75% 18%,rgba(232,201,185,.24),transparent 34%),var(--ivory);color:var(--espresso)}
+.chat-sidebar{background:linear-gradient(180deg,var(--cream) 0%,var(--ivory) 100%);border-color:var(--nude)}
+.new-chat-button,.model-pill,.prompt-card{border-color:var(--nude);color:var(--cherry);background:var(--ivory)}
+.new-chat-button:hover,.sidebar-prompt:hover{background:#F8E8DC}
+.sidebar-prompt span,.welcome-kicker,.kicker-sparkle,.note-label{color:var(--cherry)}
+.sidebar-bottom{border-color:var(--nude)}
+.sidebar-flower,.welcome-mark,.prompt-card>span{background:var(--nude);color:var(--cherry)}
+.welcome-panel h1{color:var(--cherry)}
+.welcome-panel h1 em{color:#B66A78}
+.prompt-card:hover{border-color:var(--cherry);background:#FFF3EA}
+.beauty-note{border-color:var(--nude);background:linear-gradient(105deg,var(--cream) 0%,#FFF0E6 52%,var(--ivory) 100%)}
+.note-bottle{border-color:var(--cherry);color:var(--cherry);background:linear-gradient(160deg,var(--ivory),var(--cream))}
+.note-bottle:before{background:var(--cherry)}
+.note-copy strong,.survey-question h2{color:var(--espresso)}
+.note-stamp{border-color:var(--nude);color:var(--cherry)}
+.topic-strip button{border-color:var(--nude);color:var(--espresso);background:var(--ivory)}
+.topic-strip button:hover{background:var(--cream);border-color:var(--cherry);color:var(--cherry)}
+.chat-composer button{background:var(--cherry)}
+.survey-progress{background:var(--nude)}
+.survey-progress span{background:var(--cherry)}
+.survey-card{border-color:var(--nude);background:var(--ivory)}
+.survey-question>span{background:var(--cream);color:var(--cherry)}
+.skin-type-option,.survey-choice{border-color:var(--nude);background:var(--ivory);color:var(--espresso)}
+.skin-type-option:has(input:checked),.survey-choice:has(input:checked){border-color:var(--cherry);background:#FFF0E6;color:var(--cherry)}
+.skin-type-option input,.survey-choice input{accent-color:var(--cherry)}
+.survey-textarea{border-color:var(--nude);background:var(--ivory);color:var(--espresso)}
+.language-control{border-color:var(--nude);background:var(--ivory);color:var(--espresso)}
+.language-control select{color:var(--espresso)}
