@@ -703,3 +703,23 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
   .auth-wrap.signup-page .auth-card{padding:28px 21px!important;border-radius:13px!important}
   .auth-wrap.signup-page .editorial-photo img{object-position:42% center!important}
 }
+
+
+/* K-Beauty Glass Skin direction: luminous editorial portrait, rose accents,
+   and a restrained dark overlay behind the floating signup form. */
+.auth-wrap.signup-page .editorial-photo-main img{
+  object-position:43% center!important;
+  filter:brightness(.83) saturate(.86) contrast(1.02)!important;
+}
+.auth-wrap.signup-page .signup-editorial::after{
+  background:linear-gradient(90deg,rgba(12,5,8,.03) 0%,rgba(12,5,8,.08) 37%,rgba(12,5,8,.48) 59%,rgba(12,5,8,.88) 100%),linear-gradient(0deg,rgba(35,4,15,.24),transparent 48%)!important;
+}
+.auth-wrap.signup-page .auth-card{
+  background:rgba(20,8,12,.84)!important;
+  border-color:rgba(216,137,158,.42)!important;
+  box-shadow:0 28px 76px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,220,230,.12)!important;
+}
+.auth-wrap.signup-page .auth-card .button{
+  background:linear-gradient(110deg,#650D2B,#941B40)!important;
+  border-color:#941B40!important;
+}
