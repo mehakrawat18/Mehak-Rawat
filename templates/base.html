@@ -17,14 +17,15 @@
 <header class="topbar">
   <a class="brand" href="{{ url_for('home') }}">LUNELLE<span>✿</span></a>
   <nav class="nav" aria-label="Main navigation">
-    <a href="{{ url_for('home') }}#explore">Explore products</a>
-    <a href="{{ url_for('home') }}#ingredients">Ingredients</a>
     {% if current_user.is_authenticated %}
+      <a href="{{ url_for('home') }}#explore">Explore products</a>
+      <a href="{{ url_for('home') }}#ingredients">Ingredients</a>
       <a href="{{ url_for('skin_survey') }}">Beauty profile</a>
       <a href="{{ url_for('profile') }}">Account</a>
       <form class="inline" method="post" action="{{ url_for('logout') }}"><button class="nav-logout" type="submit">Log out</button></form>
     {% else %}
       <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('signup') }}">Sign up</a>
     {% endif %}
   </nav>
 </header>
@@ -38,6 +39,7 @@
 </main>
 <footer class="footer">A little more clarity, a little more confidence · © {{ current_year }} LUNELLE</footer>
 
+{% if current_user.is_authenticated %}
 <!-- Luna is a separate, floating assistant available throughout the site. -->
 <div class="luna-widget" id="lunaWidget">
   <section class="luna-panel" id="lunaPanel" aria-label="Luna AI chat" aria-hidden="true">
@@ -71,6 +73,7 @@
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4.7 14.3L43 23l-14.3 4.7L24 42l-4.7-14.3L5 23l14.3-4.7L24 4z"/><path d="M38 5l1.7 5.3L45 12l-5.3 1.7L38 19l-1.7-5.3L31 12l5.3-1.7L38 5z"/></svg>
     <span class="luna-launcher-label">Ask Luna</span>
   </button>
+{% endif %}
 </div>
 </body>
 </html>
