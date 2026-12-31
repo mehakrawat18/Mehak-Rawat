@@ -282,3 +282,13 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
 @keyframes surveyNudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media(max-width:620px){.survey-one-at-a-time{padding:24px 14px 50px}.survey-visual-grid{grid-template-columns:1fr}.survey-wizard-actions{align-items:stretch;flex-direction:column-reverse}.survey-step-buttons{width:100%}.survey-step-buttons button{flex:1}.survey-wizard .survey-question{gap:13px}.survey-image-option .skin-photo{height:105px}}
 @media(prefers-reduced-motion:reduce){.survey-wizard .survey-card,.survey-image-option,.survey-photo-choice{animation:none;transition:none}}
+
+
+/* Login remember-device control */
+.auth-wrap .remember-device{
+  display:flex!important;align-items:center;gap:10px;margin:2px 0 18px;
+  color:#36255C!important;font-size:.9rem;font-weight:600;cursor:pointer;
+}
+.auth-wrap .remember-device input{
+  width:17px;height:17px;margin:0;accent-color:#36255C;flex:0 0 auto;
+}
