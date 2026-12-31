@@ -163,8 +163,37 @@ def skin_survey():
             profile = SkinProfile(user_id=current_user.id, **values)
             db.session.add(profile)
         db.session.commit()
-        flash("Your beauty preferences have been saved. You can update them anytime.", "success")
-        return redirect(url_for("home"))
+
+        skin_type_notes = {
+            "Dry": "Your answers point towards dry-leaning skin. You selected that your skin is often tight or flaky, so you may prefer learning about gentle cleansing and moisturising ingredients.",
+            "Oily": "Your answers point towards oily-leaning skin. You selected that your skin often feels shiny after cleansing, so you may want to explore lightweight product textures and ingredient labels.",
+            "Combination": "Your answers point towards combination skin. Different areas may feel dry and shiny, so you may find it useful to learn about choosing products that feel comfortable across your skin.",
+            "Normal": "You selected normal skin. Your answers suggest your skin usually feels relatively comfortable, while your day-to-day needs may still vary.",
+            "Not sure": "You selected that you are not sure of your skin type yet. That's completely okay; your answers can be a starting point as you learn what feels comfortable for your skin."
+        }
+        feel_notes = {
+            "Tight or flaky": "You also reported a tight or flaky feeling after cleansing.",
+            "Shiny": "You also reported that your skin tends to feel shiny after cleansing.",
+            "Both dry and shiny": "You also reported both dry and shiny feelings after cleansing.",
+            "Comfortable": "You also reported that your skin usually feels comfortable after cleansing.",
+            "Changes often": "You mentioned that how your skin feels after cleansing changes often.",
+            "Not sure": "You are still figuring out how your skin feels after cleansing."
+        }
+        sensitivity_notes = {
+            "Often reacts": "You reported that products often cause reactions for you. Check ingredient lists carefully and seek professional advice for recurring or concerning reactions.",
+            "Sometimes reacts": "You reported that your skin sometimes reacts to products, so it may help to introduce products cautiously and check their labels.",
+            "Rarely reacts": "You reported that your skin rarely reacts to products.",
+            "Not sure": "You are not sure how often your skin reacts to products yet."
+        }
+        summary = {
+            "skin_type": profile.skin_type,
+            "overview": skin_type_notes.get(profile.skin_type, skin_type_notes["Not sure"]),
+            "feel": feel_notes.get(profile.skin_feel, ""),
+            "sensitivity": sensitivity_notes.get(profile.sensitivity, ""),
+            "interests": [item.strip() for item in (profile.interests or "").split(",") if item.strip()],
+            "routine_level": profile.routine_level or "Not answered"
+        }
+        return render_template("skin_summary.html", summary=summary, profile=profile)
     return render_template("skin_survey.html", profile=profile)
 
 @app.get("/skin-survey/skip")
