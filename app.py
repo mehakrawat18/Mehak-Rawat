@@ -75,6 +75,18 @@ class SkinProfile(db.Model):
 def load_user(user_id):
     return db.session.get(User, int(user_id))
 
+@app.before_request
+def require_login_for_site_features():
+    """Keep all LUNELLE features behind authentication."""
+    public_endpoints = {"login", "signup", "health", "service_worker", "static"}
+    endpoint = request.endpoint
+    if endpoint is None or endpoint in public_endpoints:
+        return None
+    if not current_user.is_authenticated:
+        return redirect(url_for("login"))
+    return None
+
+
 @app.context_processor
 def inject_year():
     return {"current_year": datetime.now().year}
