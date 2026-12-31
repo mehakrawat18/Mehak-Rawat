@@ -1,85 +1,183 @@
 {% extends "base.html" %}
 {% block title %}Your skin & beauty preferences | LUNELLE{% endblock %}
 {% block content %}
-<section class="survey-page">
+<section class="survey-page survey-one-at-a-time" id="lunelleSurvey">
   <div class="survey-heading">
-    <span class="eyebrow">LET'S MAKE THIS YOUR SPACE</span>
+    <span class="eyebrow">YOUR BEAUTY PROFILE</span>
     <h1>A little about your <em>skin.</em></h1>
-    <p>Answer what you know. There are no right or wrong answers, and you can update these preferences later. You can skip anything you're unsure about.</p>
-    <div class="survey-progress"><span></span></div>
-    <small>YOUR BEAUTY PROFILE · ABOUT 2 MINUTES</small>
+    <p>We'll take this one question at a time. Choose what feels right; you can update your answers later.</p>
+    <div class="survey-step-meta"><span id="surveyStepLabel">QUESTION 1 OF 7</span><span id="surveyPercent">14%</span></div>
+    <div class="survey-progress"><span id="surveyProgressFill"></span></div>
   </div>
-  <form class="skin-survey-form" method="post">
-    <section class="survey-card">
-      <div class="survey-question"><span>01</span><div><h2>How would you describe your skin type?</h2><p>Choose based on how your skin usually feels, not the pictures. The images are decorative examples only; you can select “Not sure”.</p></div></div>
+  <form class="skin-survey-form survey-wizard" method="post" id="skinSurveyForm">
+    <section class="survey-card survey-step is-active" data-step="0">
+      <div class="survey-question"><span>01</span><div><h2>How would you describe your skin type?</h2><p>Think about how your skin usually feels. Photos are visual guides, not a way to diagnose skin type.</p></div></div>
       <div class="skin-type-grid">
         {% for value, title, desc, photo in [
           ("Dry","Dry","Often feels tight or needs extra moisture","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"),
-          ("Oily","Oily","Often gets shiny, especially through the day","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"),
-          ("Combination","Combination","Some areas feel oily while others feel dry","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"),
-          ("Normal","Normal","Usually feels fairly balanced and comfortable","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80")
+          ("Oily","Oily","Often gets shiny through the day","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"),
+          ("Combination","Combination","Some areas feel oily, others feel dry","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"),
+          ("Normal","Normal","Usually feels balanced and comfortable","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80")
         ] %}
-        <label class="skin-type-option">
-          <input type="radio" name="skin_type" value="{{ value }}" required {% if profile and profile.skin_type == value %}checked{% endif %}>
-          <span class="skin-photo" style="background-image:url('{{ photo }}')"></span>
+        <label class="skin-type-option survey-image-option">
+          <input type="radio" name="skin_type" value="{{ value }}" {% if profile and profile.skin_type == value %}checked{% endif %}>
+          <img class="skin-photo" src="{{ photo }}" alt="{{ title }} skin texture reference" loading="lazy">
           <strong>{{ title }}</strong><small>{{ desc }}</small>
         </label>
         {% endfor %}
-        <label class="survey-choice"><input type="radio" name="skin_type" value="Not sure" required {% if profile and profile.skin_type == 'Not sure' %}checked{% endif %}><span>I'm not sure yet</span></label>
+        <label class="survey-choice"><input type="radio" name="skin_type" value="Not sure" {% if profile and profile.skin_type == 'Not sure' %}checked{% endif %}><span>I'm not sure yet</span></label>
       </div>
     </section>
 
-    <section class="survey-card">
+    <section class="survey-card survey-step" data-step="1" hidden>
       <div class="survey-question"><span>02</span><div><h2>How does your skin usually feel after cleansing?</h2><p>Think about how it feels once it has dried naturally.</p></div></div>
-      <div class="choice-grid">
-        {% for value in ["Tight or flaky","Shiny","Both dry and shiny","Comfortable","Changes often","Not sure"] %}
-        <label class="survey-choice"><input type="radio" name="skin_feel" value="{{ value }}" required {% if profile and profile.skin_feel == value %}checked{% endif %}><span>{{ value }}</span></label>
+      <div class="choice-grid survey-visual-grid">
+        {% for value, photo in [
+          ("Tight or flaky","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80"),
+          ("Shiny","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80"),
+          ("Both dry and shiny","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80"),
+          ("Comfortable","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80"),
+          ("Changes often","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80"),
+          ("Not sure","https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80")
+        ] %}
+        <label class="survey-choice survey-photo-choice"><input type="radio" name="skin_feel" value="{{ value }}" {% if profile and profile.skin_feel == value %}checked{% endif %}><img src="{{ photo }}" alt="" loading="lazy"><span>{{ value }}</span></label>
         {% endfor %}
       </div>
     </section>
 
-    <section class="survey-card">
+    <section class="survey-card survey-step" data-step="2" hidden>
       <div class="survey-question"><span>03</span><div><h2>Does your skin tend to react to products?</h2><p>This is only about your own experience, not a diagnosis.</p></div></div>
-      <div class="choice-grid">
-        {% for value in ["Often reacts","Sometimes reacts","Rarely reacts","Not sure"] %}
-        <label class="survey-choice"><input type="radio" name="sensitivity" value="{{ value }}" required {% if profile and profile.sensitivity == value %}checked{% endif %}><span>{{ value }}</span></label>
+      <div class="choice-grid survey-visual-grid">
+        {% for value, photo in [
+          ("Often reacts","https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80"),
+          ("Sometimes reacts","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80"),
+          ("Rarely reacts","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80"),
+          ("Not sure","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80")
+        ] %}
+        <label class="survey-choice survey-photo-choice"><input type="radio" name="sensitivity" value="{{ value }}" {% if profile and profile.sensitivity == value %}checked{% endif %}><img src="{{ photo }}" alt="" loading="lazy"><span>{{ value }}</span></label>
         {% endfor %}
       </div>
     </section>
 
-    <section class="survey-card">
+    <section class="survey-card survey-step" data-step="3" hidden>
       <div class="survey-question"><span>04</span><div><h2>What would you like to learn more about?</h2><p>Select all that interest you. These are learning preferences, not things you need to change.</p></div></div>
-      <div class="choice-grid">
-        {% for value in ["Understanding ingredients","Dryness or hydration","Oiliness and shine","Occasional breakouts","Uneven-looking tone or spots","Sun protection","Makeup and cosmetics","Haircare","Sensitive-skin product labels","General product research"] %}
-        <label class="survey-choice"><input type="checkbox" name="concerns" value="{{ value }}" {% if profile and value in profile.concerns %}checked{% endif %}><span>{{ value }}</span></label>
+      <div class="choice-grid survey-visual-grid">
+        {% for value, photo in [
+          ("Understanding ingredients","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80"),
+          ("Dryness or hydration","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80"),
+          ("Oiliness and shine","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80"),
+          ("Occasional breakouts","https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80"),
+          ("Uneven-looking tone or spots","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80"),
+          ("Sun protection","https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80"),
+          ("Makeup and cosmetics","https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=500&q=80"),
+          ("Haircare","https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=500&q=80"),
+          ("Sensitive-skin product labels","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80"),
+          ("General product research","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80")
+        ] %}
+        <label class="survey-choice survey-photo-choice"><input type="checkbox" name="concerns" value="{{ value }}" {% if profile and value in profile.concerns %}checked{% endif %}><img src="{{ photo }}" alt="" loading="lazy"><span>{{ value }}</span></label>
         {% endfor %}
       </div>
     </section>
 
-    <section class="survey-card">
+    <section class="survey-card survey-step" data-step="4" hidden>
       <div class="survey-question"><span>05</span><div><h2>Are there ingredients or products you already know you avoid?</h2><p>Optional. You can list known allergies or sensitivities, or leave this blank.</p></div></div>
-      <textarea class="survey-textarea" name="allergies" rows="3" maxlength="500" placeholder="Optional — e.g. fragrance, a product ingredient, or “not sure”">{{ profile.allergies if profile else "" }}</textarea>
+      <div class="survey-textarea-wrap"><span class="survey-text-icon" aria-hidden="true">✦</span><textarea class="survey-textarea" name="allergies" rows="4" maxlength="500" placeholder="Optional — e.g. fragrance, a product ingredient, or “not sure”">{{ profile.allergies if profile else "" }}</textarea></div>
       <p class="survey-note">Only share what you're comfortable saving to your account. This is for product-information reminders, not diagnosis or medical advice.</p>
     </section>
 
-    <section class="survey-card">
+    <section class="survey-card survey-step" data-step="5" hidden>
       <div class="survey-question"><span>06</span><div><h2>What would you like LUNELLE to help you explore?</h2><p>Choose as many as you like.</p></div></div>
-      <div class="choice-grid">
-        {% for value in ["Skincare","Makeup","Haircare","Body care","Sunscreen","Product comparisons","Ingredient explanations","Where to buy products"] %}
-        <label class="survey-choice"><input type="checkbox" name="interests" value="{{ value }}" {% if profile and value in profile.interests %}checked{% endif %}><span>{{ value }}</span></label>
+      <div class="choice-grid survey-visual-grid">
+        {% for value, photo in [
+          ("Skincare","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80"),
+          ("Makeup","https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=500&q=80"),
+          ("Haircare","https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=500&q=80"),
+          ("Body care","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80"),
+          ("Sunscreen","https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80"),
+          ("Product comparisons","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80"),
+          ("Ingredient explanations","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80"),
+          ("Where to buy products","https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=500&q=80")
+        ] %}
+        <label class="survey-choice survey-photo-choice"><input type="checkbox" name="interests" value="{{ value }}" {% if profile and value in profile.interests %}checked{% endif %}><img src="{{ photo }}" alt="" loading="lazy"><span>{{ value }}</span></label>
         {% endfor %}
       </div>
     </section>
 
-    <section class="survey-card">
+    <section class="survey-card survey-step" data-step="6" hidden>
       <div class="survey-question"><span>07</span><div><h2>How familiar are you with skincare routines?</h2><p>We'll keep explanations at a level that feels comfortable.</p></div></div>
-      <div class="choice-grid">
-        {% for value in ["I'm just learning","I know a few basics","I already follow a simple routine","I enjoy learning about ingredients"] %}
-        <label class="survey-choice"><input type="radio" name="routine_level" value="{{ value }}" {% if profile and profile.routine_level == value %}checked{% endif %}><span>{{ value }}</span></label>
+      <div class="choice-grid survey-visual-grid">
+        {% for value, photo in [
+          ("I'm just learning","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80"),
+          ("I know a few basics","https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80"),
+          ("I already follow a simple routine","https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80"),
+          ("I enjoy learning about ingredients","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80")
+        ] %}
+        <label class="survey-choice survey-photo-choice"><input type="radio" name="routine_level" value="{{ value }}" {% if profile and profile.routine_level == value %}checked{% endif %}><img src="{{ photo }}" alt="" loading="lazy"><span>{{ value }}</span></label>
         {% endfor %}
       </div>
     </section>
-    <div class="survey-actions"><a class="survey-skip" href="{{ url_for('skip_skin_survey') }}">I'll do this later</a><button class="button" type="submit">Save my preferences <span>↗</span></button></div>
+
+    <div class="survey-actions survey-wizard-actions">
+      <a class="survey-skip" href="{{ url_for('skip_skin_survey') }}">I'll do this later</a>
+      <div class="survey-step-buttons"><button class="survey-back" type="button" id="surveyBack" hidden>Back</button><button class="button" type="button" id="surveyNext">Next <span>→</span></button><button class="button" type="submit" id="surveySave" hidden>Save my preferences <span>↗</span></button></div>
+    </div>
   </form>
 </section>
+<script>
+(function () {
+  const root = document.getElementById('lunelleSurvey');
+  if (!root) return;
+  const form = document.getElementById('skinSurveyForm');
+  const steps = Array.from(root.querySelectorAll('.survey-step'));
+  const next = document.getElementById('surveyNext');
+  const back = document.getElementById('surveyBack');
+  const save = document.getElementById('surveySave');
+  const fill = document.getElementById('surveyProgressFill');
+  const label = document.getElementById('surveyStepLabel');
+  const percent = document.getElementById('surveyPercent');
+  let current = 0;
+  function showStep(index) {
+    current = index;
+    steps.forEach((step, i) => {
+      step.hidden = i !== current;
+      step.classList.toggle('is-active', i === current);
+    });
+    back.hidden = current === 0;
+    next.hidden = current === steps.length - 1;
+    save.hidden = current !== steps.length - 1;
+    const amount = Math.round(((current + 1) / steps.length) * 100);
+    fill.style.width = amount + '%';
+    label.textContent = 'QUESTION ' + (current + 1) + ' OF ' + steps.length;
+    percent.textContent = amount + '%';
+  }
+  function validateStep() {
+    const requiredName = current === 0 ? 'skin_type' : current === 1 ? 'skin_feel' : current === 2 ? 'sensitivity' : null;
+    if (!requiredName) return true;
+    const selected = form.querySelector('input[name="' + requiredName + '"]:checked');
+    if (selected) return true;
+    const first = form.querySelector('.survey-step[data-step="' + current + '"] input[name="' + requiredName + '"]');
+    if (first) first.focus();
+    return false;
+  }
+  next.addEventListener('click', function () {
+    if (!validateStep()) {
+      const card = steps[current];
+      card.classList.remove('survey-nudge');
+      void card.offsetWidth;
+      card.classList.add('survey-nudge');
+      return;
+    }
+    showStep(Math.min(current + 1, steps.length - 1));
+    root.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  back.addEventListener('click', function () {
+    showStep(Math.max(current - 1, 0));
+    root.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  form.addEventListener('submit', function (event) {
+    if (!validateStep()) event.preventDefault();
+  });
+  showStep(0);
+})();
+</script>
 {% endblock %}
