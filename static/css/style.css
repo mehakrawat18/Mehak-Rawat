@@ -844,3 +844,123 @@ body{background:var(--ivory);color:var(--espresso)}
  .auth-wrap.signup-page .signup-editorial-feature{left:14px!important;bottom:14px!important;width:min(340px,calc(100% - 28px))!important}
  .auth-wrap.signup-page .signup-editorial-feature img{max-height:210px!important}
 }
+
+
+/* LUNELLE — clean, simple white theme across the entire website */
+:root{
+ --lavender:#ffffff;--sage:#f7f7f7;--mist:#ffffff;--mint:#f7f7f7;
+ --plum:#242124;--muted:#686368;--white:#ffffff;--line:#e8e6e7;
+ --shadow:0 4px 18px rgba(25,20,23,.06);--cherry:#6f263d;
+ --cream:#fafafa;--ivory:#ffffff;--espresso:#242124;--nude:#e8e6e7;
+}
+html,body{background:#fff!important;color:#242124!important}
+body{font-family:'DM Sans',Arial,sans-serif!important}
+.topbar{background:#fff!important;border-bottom:1px solid #eceaec!important;backdrop-filter:none!important;box-shadow:none!important}
+.brand,.brand span{color:#242124!important}
+.nav a,.nav-logout{color:#555!important}
+.nav a:hover,.nav-logout:hover{color:#6f263d!important}
+.page{background:#fff!important;color:#242124!important}
+.footer{background:#fff!important;color:#777!important;border-top:1px solid #eceaec!important}
+.beauty-hero,.discovery-hero,.ingredient-section,.how-section,.how-lunelle-works,
+.product-explorer,.assistant-section,.survey-page,.skin-summary-page,
+.content-card,.content-head,.auth-wrap,.chatgpt-app,.chat-main,.chat-sidebar{
+ background:#fff!important;color:#242124!important;
+}
+.beauty-hero,.discovery-hero{background:#fff!important}
+.beauty-hero h1,.discovery-hero h1,.assistant-intro h2,.section-heading h2,
+.ingredient-copy h2,.how-lunelle-works h2,.explorer-heading h2,
+.survey-heading h1,.content-head h1,.auth-card h1,.skin-summary-card h1{
+ color:#242124!important;
+}
+.beauty-hero h1 em,.discovery-hero h1 em{color:#6f263d!important}
+.hero-copy,.discovery-hero-copy>p,.assistant-intro p,.ingredient-copy>p,
+.how-card p,.product-card-copy p,.catalog-note,.survey-heading p,.muted{
+ color:#686368!important;
+}
+.hero-glow,.hero-glow-one,.hero-glow-two,.hero-still-life,.hero-orbit,
+.still-life-orbit,.still-life-sparkle{display:none!important;animation:none!important}
+.button,.hero-cta,.discovery-cta,.ingredient-ask,.product-search button,
+.chat-composer button,.luna-launcher{
+ background:#242124!important;color:#fff!important;border:1px solid #242124!important;
+ box-shadow:none!important;border-radius:6px!important;
+}
+.button:hover,.hero-cta:hover,.discovery-cta:hover,.ingredient-ask:hover,
+.product-search button:hover,.chat-composer button:hover,.luna-launcher:hover{
+ background:#555!important;color:#fff!important;transform:none!important;box-shadow:none!important;
+}
+.discovery-card,.how-card,.prompt-card,.beauty-note,.survey-card,
+.how-steps>div,.note-art,.product-card,.content-card,.skin-summary-card,
+.chat-shell,.chat-sidebar,.chat-main,.auth-card{
+ background:#fff!important;border:1px solid #e8e6e7!important;
+ box-shadow:0 3px 14px rgba(20,16,18,.045)!important;border-radius:8px!important;
+}
+.discovery-card:hover,.how-card:hover,.prompt-card:hover,.beauty-note:hover,
+.survey-card:hover,.how-steps>div:hover,.note-art:hover,.product-card:hover{
+ transform:none!important;box-shadow:0 3px 14px rgba(20,16,18,.045)!important;
+}
+.product-art,.lavender-card,.sage-card,.mist-card,.ingredient-pills span,
+.how-card{background:#f7f7f7!important;color:#242124!important}
+.product-art-tag,.product-category,.discovery-eyebrow,.eyebrow,
+.section-kicker,.section-heading>span{color:#777!important}
+.product-search,.chat-composer,.search-box,.language-control{
+ background:#fff!important;border:1px solid #dedbde!important;box-shadow:none!important;
+}
+.product-search input,.chat-composer textarea,.form input,.form select,.form textarea,
+.auth-card input,.survey-textarea{
+ background:#fff!important;color:#242124!important;border:1px solid #dedbde!important;
+ border-radius:6px!important;box-shadow:none!important;
+}
+input:focus,textarea:focus,select:focus{
+ outline:2px solid rgba(111,38,61,.14)!important;border-color:#8b5263!important;
+}
+.category-chip,.suggestion-chip,.prompt-card,.sidebar-prompt,.model-pill{
+ background:#fff!important;color:#444!important;border:1px solid #e5e2e4!important;
+ box-shadow:none!important;
+}
+.category-chip.active,.category-chip:hover,.suggestion-chip:hover{
+ background:#f5f3f4!important;color:#242124!important;border-color:#cfc9cc!important;
+}
+.chat-top,.chat-main-top,.luna-panel-head{background:#fff!important;border-color:#eceaec!important}
+.message-content,.assistant-message .message-content{color:#343034!important}
+.user-message .message-content{background:#f2f1f2!important;color:#242124!important}
+.bot-avatar,.message-avatar,.welcome-mark,.sidebar-flower,.luna-avatar{
+ background:#f2f1f2!important;color:#4b4549!important;
+}
+.luna-widget,.luna-panel{--plum:#242124}
+.luna-panel{background:#fff!important;border:1px solid #e5e2e4!important;box-shadow:0 8px 28px rgba(20,16,18,.12)!important}
+.luna-panel-head,.luna-messages,.luna-composer{background:#fff!important;color:#242124!important}
+.luna-composer textarea{background:#fff!important;color:#242124!important}
+.luna-footnote,.luna-heading span{color:#777!important}
+.flash{background:#f5f5f5!important;color:#343034!important;border:1px solid #e8e6e7!important}
+.auth-wrap.signup-page,.auth-wrap.login-page{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:min(calc(100% - 32px),1100px)!important;min-height:calc(100vh - 150px)!important;
+ margin:30px auto!important;padding:32px 16px!important;background:#fff!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+.auth-wrap.signup-page .signup-editorial{display:none!important}
+.auth-wrap.signup-page .auth-card,.auth-wrap.login-page .auth-card{
+ width:min(100%,460px)!important;max-width:460px!important;flex:0 1 460px!important;
+ margin:0!important;padding:38px!important;background:#fff!important;
+ color:#242124!important;border:1px solid #e8e6e7!important;border-radius:8px!important;
+ box-shadow:0 4px 18px rgba(25,20,23,.06)!important;backdrop-filter:none!important;
+}
+.auth-wrap.signup-page .auth-card h1,.auth-wrap.login-page .auth-card h1{color:#242124!important}
+.auth-wrap.signup-page .auth-card label,.auth-wrap.login-page .auth-card label{color:#444!important}
+.auth-wrap.signup-page .auth-card .button,.auth-wrap.login-page .auth-card .button{
+ background:#242124!important;color:#fff!important;border-color:#242124!important;
+}
+.signup-route .topbar .brand{display:block!important}
+.signup-route .topbar{justify-content:space-between!important}
+.survey-progress{background:#eee!important}
+.survey-progress span{background:#6f263d!important}
+.skin-type-option,.survey-choice{background:#fff!important;border-color:#e5e2e4!important;color:#333!important}
+.skin-type-option:has(input:checked),.survey-choice:has(input:checked){background:#f7f5f6!important;border-color:#8b5263!important;color:#242124!important}
+.skin-summary-type,.skin-guide-tip{background:#f7f7f7!important;border-color:#e8e6e7!important;color:#242124!important}
+.profile-avatar{background:#f4f3f4!important;color:#444!important}
+.luna-launcher{animation:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:700px){
+ .auth-wrap.signup-page,.auth-wrap.login-page{min-height:calc(100vh - 120px)!important;padding:20px 12px!important}
+ .auth-wrap.signup-page .auth-card,.auth-wrap.login-page .auth-card{padding:28px 22px!important}
+}
