@@ -203,3 +203,48 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
   .auth-wrap.login-page{padding:28px 16px!important;min-height:calc(100vh - 80px)!important}
   .auth-wrap.login-page .auth-card{padding:28px 22px!important}
 }
+
+
+/* Create-account page: form only, centered, with no slogans or cherry-red accents. */
+.auth-wrap.signup-page{
+  min-height:calc(100vh - 110px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:48px 20px!important;
+  box-sizing:border-box!important;
+  background:#D2C3F6!important;
+}
+.auth-wrap.signup-page .auth-art{display:none!important}
+.auth-wrap.signup-page .auth-card{
+  width:min(100%,440px)!important;
+  margin:0 auto!important;
+  padding:42px!important;
+  text-align:left!important;
+  background:#F8F5FF!important;
+  color:#36255C!important;
+}
+.auth-wrap.signup-page .auth-card h1{
+  text-align:center!important;
+  margin:0 0 28px!important;
+  color:#36255C!important;
+}
+.auth-wrap.signup-page .auth-card label,
+.auth-wrap.signup-page .auth-card .muted,
+.auth-wrap.signup-page .auth-card .eyebrow{color:#36255C!important}
+.auth-wrap.signup-page .auth-card .form input{
+  background:#fff!important;
+  color:#36255C!important;
+  border:1px solid #C3B1ED!important;
+}
+.auth-wrap.signup-page .auth-card .button{
+  background:#36255C!important;
+  border-color:#36255C!important;
+  color:#fff!important;
+}
+.auth-wrap.signup-page .auth-card a,
+.auth-wrap.signup-page .auth-card a:visited{color:#36255C!important}
+@media(max-width:560px){
+  .auth-wrap.signup-page{padding:28px 16px!important;min-height:calc(100vh - 80px)!important}
+  .auth-wrap.signup-page .auth-card{padding:28px 22px!important}
+}
