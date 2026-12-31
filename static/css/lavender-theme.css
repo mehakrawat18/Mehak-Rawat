@@ -750,3 +750,35 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
   filter:brightness(.78) saturate(.84) contrast(1.04)!important;
 }
 .auth-wrap.signup-page .auth-card{z-index:2!important}
+
+/* LUNELLE motion layer — gentle floating details and smooth interactions */
+@keyframes lunelleFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-12px,0) rotate(1deg)}}
+@keyframes lunelleFloatSoft{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@keyframes lunelleDrift{0%{transform:rotate(0) translateX(0)}50%{transform:rotate(180deg) translateX(5px)}100%{transform:rotate(360deg) translateX(0)}}
+@keyframes lunelleFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lunelleGlow{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.8;transform:scale(1.06)}}
+@keyframes lunelleSlowZoom{from{transform:scale(1)}to{transform:scale(1.055)}}
+.discovery-hero-copy{animation:lunelleFadeUp .8s ease both}
+.hero-still-life{animation:lunelleFloat 7s ease-in-out infinite;transform-origin:center}
+.still-life-bottle.bottle-main{animation:lunelleFloatSoft 5.8s ease-in-out infinite}
+.still-life-bottle.bottle-small{animation:lunelleFloat 6.6s ease-in-out infinite}
+.still-life-leaf{animation:lunelleFloatSoft 5s ease-in-out infinite}
+.still-life-sparkle{animation:lunelleGlow 3.4s ease-in-out infinite}
+.still-life-sparkle.sparkle-b{animation-delay:1.2s}
+.hero-glow{animation:lunelleGlow 8s ease-in-out infinite}
+.hero-glow-two{animation-delay:2s}
+.still-life-orbit.orbit-a{animation:lunelleDrift 24s linear infinite}
+.still-life-orbit.orbit-b{animation:lunelleDrift 32s linear infinite reverse}
+.discovery-card,.how-card,.prompt-card,.beauty-note,.survey-card,.how-steps>div,.note-art,.product-card{transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s ease,border-color .35s ease!important}
+.discovery-card:hover,.how-card:hover,.prompt-card:hover,.beauty-note:hover,.survey-card:hover,.how-steps>div:hover,.note-art:hover,.product-card:hover{transform:translateY(-7px)!important;box-shadow:0 20px 42px rgba(73,59,89,.13)!important}
+.discovery-grid .discovery-card:nth-child(3n+1){animation:lunelleFadeUp .7s .08s both}
+.discovery-grid .discovery-card:nth-child(3n+2){animation:lunelleFadeUp .7s .18s both}
+.discovery-grid .discovery-card:nth-child(3n){animation:lunelleFadeUp .7s .28s both}
+.button,.hero-cta,.discovery-cta,.ingredient-ask,.product-search button,.category-chip,.nav a,.luna-launcher{transition:transform .25s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease!important}
+.button:hover,.hero-cta:hover,.discovery-cta:hover,.ingredient-ask:hover,.product-search button:hover{transform:translateY(-3px)!important;box-shadow:0 12px 26px rgba(73,59,89,.16)!important}
+.nav a:hover{transform:translateY(-2px)}
+.luna-launcher{animation:lunelleFloatSoft 4.8s ease-in-out infinite}
+.luna-panel[aria-hidden="false"]{animation:lunelleFadeUp .28s ease both}
+.auth-wrap.signup-page .auth-card{animation:lunelleFadeUp .75s ease both}
+.auth-wrap.signup-page .editorial-photo-main img{animation:lunelleSlowZoom 18s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
