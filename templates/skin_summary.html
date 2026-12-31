@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Your skin profile summary | LUNELLE{% endblock %}
+{% block content %}
+<section class="skin-summary-page">
+  <div class="skin-summary-card">
+    <span class="eyebrow">YOUR LUNELLE BEAUTY PROFILE</span>
+    <div class="skin-summary-mark" aria-hidden="true">✧</div>
+    <h1>Your skin profile summary</h1>
+    <p class="skin-summary-intro">Here's a simple summary based on the options you selected in the survey.</p>
+
+    <div class="skin-summary-type">
+      <span>Your selected skin type</span>
+      <strong>{{ summary.skin_type }}{% if summary.skin_type != 'Not sure' %} skin{% endif %}</strong>
+    </div>
+
+    <div class="skin-summary-detail">
+      <h2>What your answers suggest</h2>
+      <p>{{ summary.overview }}</p>
+    </div>
+    <div class="skin-summary-detail">
+      <h2>After-cleansing feel</h2>
+      <p>{{ summary.feel }}</p>
+    </div>
+    <div class="skin-summary-detail">
+      <h2>Product sensitivity</h2>
+      <p>{{ summary.sensitivity }}</p>
+    </div>
+
+    {% if summary.interests %}
+    <div class="skin-summary-detail">
+      <h2>Topics you're interested in</h2>
+      <div class="skin-summary-tags">
+        {% for item in summary.interests %}<span>{{ item }}</span>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <p class="skin-summary-note">This summary reflects your self-reported answers. It isn't a medical assessment or a skin diagnosis. Skin can change over time, and you can update your answers whenever you like.</p>
+    <div class="skin-summary-actions">
+      <a class="button" href="{{ url_for('home') }}">Continue to LUNELLE</a>
+      <a class="skin-summary-edit" href="{{ url_for('skin_survey') }}">Update my answers</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
