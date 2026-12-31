@@ -97,3 +97,45 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
 .topbar .language-control{background:#fff!important;border-color:var(--lavender-line)!important;color:var(--lavender-ink)!important}
 .topbar .language-control select{color:var(--lavender-ink)!important}
 @media(max-width:760px){.topbar,.nav{background:rgba(250,248,252,.97)!important}}
+
+/* Login and sign-up page — requested lavender + deep plum */
+.auth-wrap{
+  background:#D2C3F6!important;
+  color:#36255C!important;
+  border:1px solid rgba(54,37,92,.12)!important;
+}
+.auth-wrap .auth-art{
+  background:linear-gradient(145deg,#36255C 0%,#493675 100%)!important;
+  color:#D2C3F6!important;
+}
+.auth-wrap .auth-art p,
+.auth-wrap .auth-art .moon,
+.auth-wrap .auth-art>span{color:#D2C3F6!important}
+.auth-wrap .auth-card{
+  background:#F8F5FF!important;
+  color:#36255C!important;
+  border:1px solid rgba(54,37,92,.14)!important;
+  box-shadow:0 18px 55px rgba(54,37,92,.12)!important;
+}
+.auth-wrap .auth-card h1,
+.auth-wrap .auth-card .eyebrow,
+.auth-wrap .auth-card .muted,
+.auth-wrap .auth-card label,
+.auth-wrap .auth-card .switch-auth{color:#36255C!important}
+.auth-wrap .auth-card .form input{
+  background:#fff!important;
+  color:#36255C!important;
+  border:1px solid #C3B1ED!important;
+}
+.auth-wrap .auth-card .form input::placeholder{color:#81739F!important}
+.auth-wrap .auth-card .form input:focus{
+  outline:2px solid rgba(54,37,92,.2)!important;
+  border-color:#36255C!important;
+}
+.auth-wrap .auth-card .button{
+  background:#36255C!important;
+  border-color:#36255C!important;
+  color:#fff!important;
+}
+.auth-wrap .auth-card .button:hover{background:#4A3678!important}
+.auth-wrap .auth-card .switch-auth a{color:#36255C!important;text-decoration:underline!important}
