@@ -37,7 +37,7 @@
   {% endwith %}
   {% block content %}{% endblock %}
 </main>
-<footer class="footer">A little more clarity, a little more confidence · © {{ current_year }} LUNELLE</footer>
+{% if request.endpoint != "signup" %}<footer class="footer">A little more clarity, a little more confidence · © {{ current_year }} LUNELLE</footer>{% endif %}
 
 {% if current_user.is_authenticated %}
 <!-- Luna is a separate, floating assistant available throughout the site. -->
