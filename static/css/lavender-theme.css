@@ -172,3 +172,34 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
 .auth-wrap .auth-art *::after{
   color:#D2C3F6!important;
 }
+
+/* Login page: form only, centered, with no decorative quote panel. */
+.auth-wrap.login-page{
+  min-height:calc(100vh - 110px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:48px 20px!important;
+  box-sizing:border-box!important;
+}
+.auth-wrap.login-page .auth-card{
+  width:min(100%,440px)!important;
+  margin:0 auto!important;
+  padding:42px!important;
+  text-align:left!important;
+}
+.auth-wrap.login-page .auth-card h1{
+  text-align:center!important;
+  margin:0 0 28px!important;
+}
+.auth-wrap.login-page .auth-card .form{
+  width:100%!important;
+}
+.auth-wrap.login-page .auth-card .switch-auth{
+  text-align:center!important;
+  margin-top:22px!important;
+}
+@media(max-width:560px){
+  .auth-wrap.login-page{padding:28px 16px!important;min-height:calc(100vh - 80px)!important}
+  .auth-wrap.login-page .auth-card{padding:28px 22px!important}
+}
