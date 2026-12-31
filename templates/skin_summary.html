@@ -1,45 +1,63 @@
 {% extends "base.html" %}
-{% block title %}Your skin profile summary | LUNELLE{% endblock %}
+{% block title %}Your skincare guide | LUNELLE{% endblock %}
 {% block content %}
 <section class="skin-summary-page">
   <div class="skin-summary-card">
-    <span class="eyebrow">YOUR LUNELLE BEAUTY PROFILE</span>
+    <span class="eyebrow">YOUR PERSONAL LUNELLE GUIDE</span>
     <div class="skin-summary-mark" aria-hidden="true">✧</div>
-    <h1>Your skin profile summary</h1>
-    <p class="skin-summary-intro">Here's a simple summary based on the options you selected in the survey.</p>
-
+    <h1>Your skin, understood.</h1>
     <div class="skin-summary-type">
-      <span>Your selected skin type</span>
-      <strong>{{ summary.skin_type }}{% if summary.skin_type != 'Not sure' %} skin{% endif %}</strong>
+      <span>YOUR SKIN PROFILE</span>
+      <strong>{{ summary.headline }}</strong>
+      <p>{{ summary.description }}</p>
     </div>
 
-    <div class="skin-summary-detail">
-      <h2>What your answers suggest</h2>
-      <p>{{ summary.overview }}</p>
-    </div>
-    <div class="skin-summary-detail">
-      <h2>After-cleansing feel</h2>
-      <p>{{ summary.feel }}</p>
-    </div>
-    <div class="skin-summary-detail">
-      <h2>Product sensitivity</h2>
-      <p>{{ summary.sensitivity }}</p>
+    <section class="skin-guide-section">
+      <h2><span>✦</span> Ingredients and products to look for</h2>
+      <p>When exploring products, these are useful ingredients and product features to check on the label:</p>
+      <ul class="skin-guide-list">
+        {% for item in summary.look_for %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="skin-guide-section">
+      <h2><span>☼</span> A simple morning routine</h2>
+      <ol class="skin-guide-list">
+        {% for item in summary.morning %}<li>{{ item }}</li>{% endfor %}
+      </ol>
+    </section>
+
+    <section class="skin-guide-section">
+      <h2><span>☾</span> A simple evening routine</h2>
+      <ol class="skin-guide-list">
+        {% for item in summary.evening %}<li>{{ item }}</li>{% endfor %}
+      </ol>
+    </section>
+
+    <div class="skin-guide-tip">
+      <strong>A few things to keep in mind</strong>
+      <p>{{ summary.avoid_note }}</p>
+      <p>{{ summary.sensitivity_note }}</p>
+      <p>Introduce new products one at a time and follow their labels. If you experience persistent irritation or a concerning reaction, ask a qualified healthcare professional.</p>
     </div>
 
-    {% if summary.interests %}
-    <div class="skin-summary-detail">
-      <h2>Topics you're interested in</h2>
-      <div class="skin-summary-tags">
-        {% for item in summary.interests %}<span>{{ item }}</span>{% endfor %}
-      </div>
-    </div>
-    {% endif %}
+    <div class="skin-summary-note">This is general skincare information based on your self-reported profile, not a medical diagnosis. You do not need every ingredient or product listed; a few gentle basics can be enough.</div>
 
-    <p class="skin-summary-note">This summary reflects your self-reported answers. It isn't a medical assessment or a skin diagnosis. Skin can change over time, and you can update your answers whenever you like.</p>
     <div class="skin-summary-actions">
-      <a class="button" href="{{ url_for('home') }}">Continue to LUNELLE</a>
-      <a class="skin-summary-edit" href="{{ url_for('skin_survey') }}">Update my answers</a>
+      <button class="button" type="button" id="askLunaFromSummary">Explore more with Ask Luna ✧</button>
+      <a class="skin-summary-edit" href="{{ url_for('skin_survey') }}">Update my beauty profile</a>
+      <a class="skin-summary-edit" href="{{ url_for('home') }}">Continue to LUNELLE</a>
     </div>
   </div>
 </section>
+<script>
+  document.getElementById('askLunaFromSummary')?.addEventListener('click', function () {
+    const launcher = document.getElementById('lunaLauncher');
+    if (launcher) {
+      launcher.click();
+    } else {
+      window.location.href = "{{ url_for('home') }}";
+    }
+  });
+</script>
 {% endblock %}
