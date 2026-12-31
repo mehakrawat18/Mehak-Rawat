@@ -164,34 +164,65 @@ def skin_survey():
             db.session.add(profile)
         db.session.commit()
 
-        skin_type_notes = {
-            "Dry": "Your answers point towards dry-leaning skin. You selected that your skin is often tight or flaky, so you may prefer learning about gentle cleansing and moisturising ingredients.",
-            "Oily": "Your answers point towards oily-leaning skin. You selected that your skin often feels shiny after cleansing, so you may want to explore lightweight product textures and ingredient labels.",
-            "Combination": "Your answers point towards combination skin. Different areas may feel dry and shiny, so you may find it useful to learn about choosing products that feel comfortable across your skin.",
-            "Normal": "You selected normal skin. Your answers suggest your skin usually feels relatively comfortable, while your day-to-day needs may still vary.",
-            "Not sure": "You selected that you are not sure of your skin type yet. That's completely okay; your answers can be a starting point as you learn what feels comfortable for your skin."
+        skin_guidance = {
+            "Dry": {
+                "headline": "Your skin appears to lean dry.",
+                "description": "Dry-leaning skin can feel tight or rough when it needs more moisture. A gentle, moisturising routine can help support the skin barrier and keep skin comfortable.",
+                "look_for": ["Glycerin to attract moisture", "Ceramides to support the skin barrier", "Hyaluronic acid for hydration", "A fragrance-free cream moisturiser"],
+                "morning": ["Use a gentle, non-stripping cleanser or rinse with water if cleansing feels drying.", "Apply a moisturiser with glycerin or ceramides.", "Finish with broad-spectrum SPF 30 or higher sunscreen."],
+                "evening": ["Cleanse gently to remove sunscreen and daily build-up.", "Apply a moisturiser while skin is slightly damp."],
+                "avoid_note": "Avoid harsh scrubs and cleansers that leave your skin feeling stripped."
+            },
+            "Oily": {
+                "headline": "Your skin appears to lean oily.",
+                "description": "Oily-leaning skin naturally produces more surface oil. It still benefits from hydration, so choose comfortable, lightweight products rather than skipping moisturiser.",
+                "look_for": ["A gentle gel cleanser", "A lightweight, non-comedogenic moisturiser", "Glycerin or hyaluronic acid for hydration", "Broad-spectrum SPF 30 or higher sunscreen"],
+                "morning": ["Wash with a gentle cleanser.", "Apply a lightweight moisturiser.", "Finish with broad-spectrum SPF 30 or higher sunscreen."],
+                "evening": ["Cleanse gently to remove sunscreen and daily build-up.", "Apply a lightweight moisturiser."],
+                "avoid_note": "Avoid aggressive cleansing or trying to remove all natural oil; this can leave skin uncomfortable."
+            },
+            "Combination": {
+                "headline": "Your skin appears to have combination tendencies.",
+                "description": "Combination skin can feel oilier in some areas and drier in others. A balanced, gentle routine is a useful starting point; adjust moisturiser amount by comfort rather than using lots of separate products.",
+                "look_for": ["A gentle cleanser", "A lightweight moisturiser with glycerin", "Ceramides if some areas feel dry", "Broad-spectrum SPF 30 or higher sunscreen"],
+                "morning": ["Cleanse gently, without scrubbing.", "Apply a light layer of moisturiser and add a little more only where skin feels dry.", "Finish with broad-spectrum SPF 30 or higher sunscreen."],
+                "evening": ["Cleanse to remove sunscreen and daily build-up.", "Apply moisturiser, adjusting the amount to what feels comfortable."],
+                "avoid_note": "Avoid using strong products on the whole face just to target one area."
+            },
+            "Normal": {
+                "headline": "Your skin appears to be fairly balanced.",
+                "description": "Skin needs can still change with weather, environment and everyday life. A simple, consistent routine is usually a sensible place to start.",
+                "look_for": ["A gentle cleanser", "A simple moisturiser with glycerin or ceramides", "Broad-spectrum SPF 30 or higher sunscreen"],
+                "morning": ["Cleanse gently if needed.", "Apply a comfortable moisturiser.", "Finish with broad-spectrum SPF 30 or higher sunscreen."],
+                "evening": ["Cleanse to remove sunscreen and daily build-up.", "Apply moisturiser."],
+                "avoid_note": "You don't need a complicated routine or lots of active ingredients to care for your skin."
+            },
+            "Not sure": {
+                "headline": "Let's start with a simple, balanced routine.",
+                "description": "It's okay if your skin type isn't clear yet. Skin can vary over time, so begin with gentle basics and notice which textures feel comfortable.",
+                "look_for": ["A gentle, fragrance-free cleanser", "A simple moisturiser with glycerin or ceramides", "Broad-spectrum SPF 30 or higher sunscreen"],
+                "morning": ["Use a gentle cleanser if needed.", "Apply a simple moisturiser.", "Finish with broad-spectrum SPF 30 or higher sunscreen."],
+                "evening": ["Cleanse gently to remove sunscreen and daily build-up.", "Apply moisturiser."],
+                "avoid_note": "Keep the routine simple while you learn what feels comfortable. Introduce only one new product at a time."
+            }
         }
-        feel_notes = {
-            "Tight or flaky": "You also reported a tight or flaky feeling after cleansing.",
-            "Shiny": "You also reported that your skin tends to feel shiny after cleansing.",
-            "Both dry and shiny": "You also reported both dry and shiny feelings after cleansing.",
-            "Comfortable": "You also reported that your skin usually feels comfortable after cleansing.",
-            "Changes often": "You mentioned that how your skin feels after cleansing changes often.",
-            "Not sure": "You are still figuring out how your skin feels after cleansing."
-        }
-        sensitivity_notes = {
-            "Often reacts": "You reported that products often cause reactions for you. Check ingredient lists carefully and seek professional advice for recurring or concerning reactions.",
-            "Sometimes reacts": "You reported that your skin sometimes reacts to products, so it may help to introduce products cautiously and check their labels.",
-            "Rarely reacts": "You reported that your skin rarely reacts to products.",
-            "Not sure": "You are not sure how often your skin reacts to products yet."
-        }
+        guidance = skin_guidance.get(profile.skin_type, skin_guidance["Not sure"])
+        sensitivity_note = (
+            "Because your skin may react easily, favour fragrance-free formulas, check the full ingredient list, and introduce one new product at a time. Stop using a product if it causes discomfort. Ask a healthcare professional about recurring or significant reactions."
+            if profile.sensitivity in {"Often reacts", "Sometimes reacts"}
+            else "Even if your skin does not usually react, check product labels and introduce new products one at a time."
+        )
+        if profile.allergies:
+            sensitivity_note += " Remember to check every product against any ingredients you personally know you need to avoid."
         summary = {
-            "skin_type": profile.skin_type,
-            "overview": skin_type_notes.get(profile.skin_type, skin_type_notes["Not sure"]),
-            "feel": feel_notes.get(profile.skin_feel, ""),
-            "sensitivity": sensitivity_notes.get(profile.sensitivity, ""),
-            "interests": [item.strip() for item in (profile.interests or "").split(",") if item.strip()],
-            "routine_level": profile.routine_level or "Not answered"
+            "headline": guidance["headline"],
+            "description": guidance["description"],
+            "look_for": guidance["look_for"],
+            "morning": guidance["morning"],
+            "evening": guidance["evening"],
+            "avoid_note": guidance["avoid_note"],
+            "sensitivity_note": sensitivity_note,
+            "skin_type": profile.skin_type
         }
         return render_template("skin_summary.html", summary=summary, profile=profile)
     return render_template("skin_survey.html", profile=profile)
