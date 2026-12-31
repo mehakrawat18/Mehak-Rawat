@@ -782,3 +782,74 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
 .auth-wrap.signup-page .auth-card{animation:lunelleFadeUp .75s ease both}
 .auth-wrap.signup-page .editorial-photo-main img{animation:lunelleSlowZoom 18s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Signup split layout: Korean model portrait beside the account form */
+.auth-wrap.signup-page{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr)!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:0!important;
+  min-height:clamp(590px,calc(100vh - 185px),790px)!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#10090c!important;
+}
+.auth-wrap.signup-page .signup-editorial{
+  position:relative!important;inset:auto!important;
+  width:100%!important;height:100%!important;min-height:590px!important;
+  display:block!important;z-index:1!important;overflow:hidden!important;
+  background:#250b14!important;
+}
+.auth-wrap.signup-page .signup-editorial .editorial-photo-main{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  display:block!important;overflow:hidden!important;
+  background:#250b14!important;
+}
+.auth-wrap.signup-page .signup-editorial .editorial-photo-main img{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;min-height:100%!important;
+  opacity:1!important;visibility:visible!important;
+  object-fit:cover!important;object-position:48% 35%!important;
+  filter:brightness(.88) saturate(.9) contrast(1.02)!important;
+  animation:lunelleSlowZoom 20s ease-in-out infinite alternate!important;
+}
+.auth-wrap.signup-page .signup-editorial::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  z-index:2!important;pointer-events:none!important;
+  background:linear-gradient(0deg,rgba(20,4,10,.30),transparent 42%),linear-gradient(90deg,transparent 78%,rgba(16,9,12,.18))!important;
+}
+.auth-wrap.signup-page .auth-card{
+  position:relative!important;inset:auto!important;z-index:3!important;
+  align-self:center!important;justify-self:center!important;
+  width:calc(100% - 64px)!important;max-width:440px!important;
+  flex:none!important;margin:34px 32px!important;
+  background:rgba(20,8,12,.96)!important;
+}
+@media(max-width:760px){
+  .auth-wrap.signup-page{
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:0!important;
+    width:calc(100% - 28px)!important;
+    margin:20px auto 32px!important;
+    padding:0!important;
+  }
+  .auth-wrap.signup-page .signup-editorial{
+    min-height:330px!important;height:330px!important;
+  }
+  .auth-wrap.signup-page .signup-editorial .editorial-photo-main img{
+    object-position:center 32%!important;
+  }
+  .auth-wrap.signup-page .auth-card{
+    width:calc(100% - 36px)!important;
+    max-width:480px!important;
+    margin:-34px auto 26px!important;
+    justify-self:center!important;
+  }
+}
+@media(max-width:480px){
+  .auth-wrap.signup-page .signup-editorial{min-height:285px!important;height:285px!important}
+  .auth-wrap.signup-page .auth-card{width:calc(100% - 28px)!important;padding:27px 21px!important}
+}
