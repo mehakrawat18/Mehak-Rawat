@@ -1,21 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ 'Create account' if mode == 'signup' else 'Log in' }} | LUNELLE<script>
-  document.querySelectorAll('.password-toggle').forEach((toggle) => {
-    toggle.addEventListener('click', () => {
-      const field = toggle.closest('.password-field');
-      const password = field.querySelector('input[name="password"]');
-      const isVisible = password.type === 'text';
-      password.type = isVisible ? 'password' : 'text';
-      toggle.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
-      toggle.setAttribute('title', isVisible ? 'Show password' : 'Hide password');
-      toggle.setAttribute('aria-pressed', String(!isVisible));
-      toggle.innerHTML = isVisible
-        ? '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>'
-        : '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>';
-    });
-  });
-</script>
-{% endblock %}
+{% block title %}{{ 'Create account' if mode == 'signup' else 'Log in' }} | LUNELLE{% endblock %}
 {% block content %}
 <section class="auth-wrap {{ 'signup-page' if mode == 'signup' else 'login-page' }}">
   <div class="auth-card">
@@ -62,4 +46,21 @@
     {% endif %}
   </div>
 </section>
+<script>
+(() => {
+  const toggle = document.querySelector('.password-toggle');
+  const password = document.querySelector('#auth-password');
+  if (!toggle || !password) return;
+  toggle.addEventListener('click', () => {
+    const show = password.type === 'password';
+    password.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    toggle.setAttribute('title', show ? 'Hide password' : 'Show password');
+    toggle.setAttribute('aria-pressed', String(show));
+    toggle.innerHTML = show
+      ? '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>'
+      : '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+  });
+})();
+</script>
 {% endblock %}
