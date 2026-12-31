@@ -353,3 +353,10 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
 .skin-guide-tip p{margin:7px 0}
 .skin-summary-actions #askLunaFromSummary{background:#36255C!important;color:#fff!important;border-color:#36255C!important}
 .skin-summary-actions #askLunaFromSummary:hover{background:#493B59!important}
+
+
+/* LUNELLE signature feminine logo */
+.topbar .brand{display:flex;align-items:center;flex:0 0 auto;text-decoration:none;line-height:0;letter-spacing:0!important}
+.topbar .brand img{display:block;width:82px;height:70px;object-fit:contain}
+.topbar .brand span{display:none!important}
+@media(max-width:700px){.topbar .brand img{width:70px;height:60px}}
