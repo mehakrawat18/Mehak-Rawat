@@ -8,18 +8,24 @@
     {% else %}
     <h1>Log in</h1>
     {% endif %}
-    <form method="post" class="form">
+    <form method="post" class="form" autocomplete="on">
       {% if mode == 'signup' %}
       <label>Your name
         <input name="name" autocomplete="name" required maxlength="80" placeholder="What should we call you?">
       </label>
       {% endif %}
       <label>Email address
-        <input type="email" name="email" autocomplete="email" required placeholder="Enter your email address">
+        <input type="email" name="email" autocomplete="{{ 'username' if mode != 'signup' else 'email' }}" required placeholder="Enter your email address">
       </label>
       <label>Password
         <input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" required minlength="{{ 8 if mode == 'signup' else 1 }}" placeholder="Enter your password">
       </label>
+      {% if mode != 'signup' %}
+      <label class="remember-device">
+        <input type="checkbox" name="remember_device">
+        Keep me logged in on this device
+      </label>
+      {% endif %}
       <button class="button full" type="submit">
         {{ 'Create my account' if mode == 'signup' else 'Log in' }}
       </button>
