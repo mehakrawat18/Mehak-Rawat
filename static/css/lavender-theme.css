@@ -625,3 +625,81 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
   .auth-wrap.signup-page .signup-editorial::after{background:rgba(16,16,16,.72)!important}
 }
 @media(prefers-reduced-motion:reduce){.auth-wrap.signup-page .auth-card .button{transition:none!important}}
+
+
+/* LUNELLE signup — single campaign-image hero with an overlaid account card,
+   following the user's reference layout. */
+.auth-wrap.signup-page{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  width:min(100% - 56px,1440px)!important;min-height:clamp(560px,calc(100vh - 190px),790px)!important;
+  margin:34px auto 48px!important;padding:clamp(24px,5vw,76px)!important;
+  box-sizing:border-box!important;border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:24px!important;background:#101010!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.32)!important;
+}
+.auth-wrap.signup-page .signup-editorial{
+  position:absolute!important;inset:0!important;z-index:-1!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;
+}
+.auth-wrap.signup-page .signup-editorial::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,8,8,.04) 0%,rgba(8,8,8,.12) 38%,rgba(8,8,8,.48) 59%,rgba(8,8,8,.82) 100%),linear-gradient(0deg,rgba(8,8,8,.18),transparent 42%);
+}
+.auth-wrap.signup-page .editorial-photo{
+  position:absolute!important;inset:0!important;display:block!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;opacity:1!important;
+}
+.auth-wrap.signup-page .editorial-photo-main{inset:0!important;min-height:0!important}
+.auth-wrap.signup-page .editorial-photo img{
+  display:block!important;width:100%!important;height:100%!important;
+  min-height:100%!important;object-fit:cover!important;object-position:center 38%!important;
+  filter:brightness(.78) saturate(.78) contrast(1.04)!important;
+}
+.auth-wrap.signup-page .editorial-photo-product,
+.auth-wrap.signup-page .editorial-photo-detail,
+.auth-wrap.signup-page .editorial-brand{display:none!important}
+.auth-wrap.signup-page .auth-card{
+  position:relative!important;z-index:3!important;flex:0 1 430px!important;
+  width:min(100%,430px)!important;max-width:430px!important;margin:0 2.2% 0 0!important;
+  padding:clamp(30px,4vw,48px)!important;box-sizing:border-box!important;
+  color:#F7F7F7!important;background:rgba(18,16,17,.88)!important;
+  border:1px solid rgba(255,255,255,.2)!important;border-radius:17px!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(120%)!important;backdrop-filter:blur(18px) saturate(120%)!important;
+}
+.auth-wrap.signup-page .auth-card h1{
+  color:#fff!important;text-align:center!important;font-family:Georgia,serif!important;
+  font-size:clamp(1.85rem,2.8vw,2.35rem)!important;font-weight:500!important;
+  letter-spacing:-.02em!important;margin:0 0 28px!important;
+}
+.auth-wrap.signup-page .auth-card label{color:#F1E9EC!important;font-weight:600!important}
+.auth-wrap.signup-page .auth-card .form{gap:17px!important}
+.auth-wrap.signup-page .auth-card .form input{
+  width:100%!important;min-height:47px!important;box-sizing:border-box!important;
+  background:rgba(255,255,255,.97)!important;color:#101010!important;
+  border:1px solid #C9AAB4!important;border-radius:7px!important;
+}
+.auth-wrap.signup-page .auth-card .form input::placeholder{color:#796970!important}
+.auth-wrap.signup-page .auth-card .form input:focus{
+  border-color:#941B40!important;outline:2px solid rgba(148,27,64,.25)!important;
+}
+.auth-wrap.signup-page .auth-card .button{
+  min-height:49px!important;border-radius:7px!important;background:#941B40!important;
+  border:1px solid #941B40!important;color:#fff!important;box-shadow:none!important;
+}
+.auth-wrap.signup-page .auth-card .button:hover{background:#650D2B!important;border-color:#650D2B!important}
+.auth-wrap.signup-page .auth-card .password-toggle{color:#650D2B!important}
+.auth-wrap.signup-page .auth-card .password-toggle:hover{background:#E8E8E8!important}
+@media(max-width:760px){
+  .auth-wrap.signup-page{width:calc(100% - 28px)!important;min-height:650px!important;margin:20px auto 32px!important;padding:24px 16px!important;justify-content:center!important}
+  .auth-wrap.signup-page .signup-editorial::after{background:rgba(8,8,8,.54)!important}
+  .auth-wrap.signup-page .auth-card{flex-basis:460px!important;margin:0!important}
+}
+@media(max-width:480px){
+  .auth-wrap.signup-page{min-height:620px!important;padding:18px 12px!important;border-radius:16px!important}
+  .auth-wrap.signup-page .auth-card{padding:28px 21px!important;border-radius:13px!important}
+  .auth-wrap.signup-page .editorial-photo img{object-position:42% center!important}
+}
