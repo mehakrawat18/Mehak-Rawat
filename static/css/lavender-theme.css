@@ -139,3 +139,36 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
 }
 .auth-wrap .auth-card .button:hover{background:#4A3678!important}
 .auth-wrap .auth-card .switch-auth a{color:#36255C!important;text-decoration:underline!important}
+
+/* Final login-page cleanup: keep every interactive accent free of cherry red. */
+.auth-wrap,
+.auth-wrap *{
+  accent-color:#36255C!important;
+}
+.auth-wrap a,
+.auth-wrap a:visited,
+.auth-wrap a:hover,
+.auth-wrap a:focus,
+.auth-wrap .switch-auth a,
+.auth-wrap .auth-card a{
+  color:#36255C!important;
+}
+.auth-wrap button,
+.auth-wrap button:visited,
+.auth-wrap button:hover,
+.auth-wrap button:focus,
+.auth-wrap input:focus,
+.auth-wrap input:focus-visible{
+  border-color:#36255C!important;
+}
+.auth-wrap .auth-card .button,
+.auth-wrap .auth-card .button:hover,
+.auth-wrap .auth-card .button:focus{
+  background:#36255C!important;
+  color:#fff!important;
+}
+.auth-wrap .auth-art *,
+.auth-wrap .auth-art *::before,
+.auth-wrap .auth-art *::after{
+  color:#D2C3F6!important;
+}
