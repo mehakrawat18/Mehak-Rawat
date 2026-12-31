@@ -1,17 +1,22 @@
-
 {% extends "base.html" %}
 {% block title %}{{ 'Create account' if mode == 'signup' else 'Log in' }} | LUNELLE{% endblock %}
 {% block content %}
-<section class="auth-wrap">
+<section class="auth-wrap {{ 'signup-page' if mode == 'signup' else 'login-page' }}">
+  {% if mode == 'signup' %}
   <div class="auth-art">
     <div class="moon">☾</div>
     <p>Take a breath.<br>You're right where<br>you need to be.</p>
     <span>✧</span>
   </div>
+  {% endif %}
   <div class="auth-card">
+    {% if mode == 'signup' %}
     <div class="eyebrow">WELCOME TO YOUR LITTLE SPACE</div>
-    <h1>{{ 'Let’s begin.' if mode == 'signup' else 'Welcome back.' }}</h1>
-    <p class="muted">{{ 'Create an account to keep your little world in one place.' if mode == 'signup' else 'Your space has been waiting for you.' }}</p>
+    <h1>Let’s begin.</h1>
+    <p class="muted">Create an account to keep your little world in one place.</p>
+    {% else %}
+    <h1>Log in</h1>
+    {% endif %}
     <form method="post" class="form">
       {% if mode == 'signup' %}
       <label>Your name
@@ -19,18 +24,18 @@
       </label>
       {% endif %}
       <label>Email address
-        <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        <input type="email" name="email" autocomplete="email" required placeholder="Enter your email address">
       </label>
       <label>Password
-        <input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" required minlength="{{ 8 if mode == 'signup' else 1 }}" placeholder="{{ 'At least 8 characters' if mode == 'signup' else 'Your password' }}">
+        <input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" required minlength="{{ 8 if mode == 'signup' else 1 }}" placeholder="Enter your password">
       </label>
       <button class="button full" type="submit">
-        {{ 'Create my account' if mode == 'signup' else 'Log in' }} <span>↗</span>
+        {{ 'Create my account' if mode == 'signup' else 'Log in' }}
       </button>
     </form>
     <p class="switch-auth">
-      {{ 'Already have an account?' if mode == 'signup' else 'New to LUNELLE?' }}
-      <a href="{{ url_for('login' if mode == 'signup' else 'signup') }}">{{ 'Log in' if mode == 'signup' else 'Create an account' }}</a>
+      {{ 'Already have an account?' if mode == 'signup' else 'Don’t have an account?' }}
+      <a href="{{ url_for('login' if mode == 'signup' else 'signup') }}">{{ 'Log in' if mode == 'signup' else 'Sign up' }}</a>
     </p>
   </div>
 </section>
