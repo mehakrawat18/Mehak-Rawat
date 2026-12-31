@@ -853,3 +853,72 @@ html,body,.page,.content-wrap,.product-explorer,.how-lunelle-works,.survey-page,
   .auth-wrap.signup-page .signup-editorial{min-height:285px!important;height:285px!important}
   .auth-wrap.signup-page .auth-card{width:calc(100% - 28px)!important;padding:27px 21px!important}
 }
+
+
+/* Coordinated K-beauty product still-life on the left of the signup form */
+.auth-wrap.signup-page .signup-beauty-stilllife{
+  position:absolute!important;z-index:3!important;left:clamp(22px,4.2vw,64px)!important;
+  bottom:clamp(22px,4vh,42px)!important;width:min(390px,48%)!important;
+  padding:18px 20px 15px!important;border:1px solid rgba(255,220,230,.22)!important;
+  border-radius:18px!important;background:linear-gradient(135deg,rgba(28,8,15,.66),rgba(67,10,29,.48))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+  pointer-events:none!important;
+}
+.auth-wrap.signup-page .stilllife-kicker{
+  margin:0 0 12px!important;color:#f5dce4!important;font-size:10px!important;
+  letter-spacing:.24em!important;font-weight:700!important;
+}
+.auth-wrap.signup-page .stilllife-products{
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  gap:20px!important;height:128px!important;
+}
+.auth-wrap.signup-page .stilllife-item{
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;flex-direction:column!important;
+  box-shadow:0 15px 22px rgba(0,0,0,.3),inset 5px 0 9px rgba(255,255,255,.13),inset -5px 0 9px rgba(0,0,0,.18)!important;
+}
+.auth-wrap.signup-page .stilllife-item.serum{
+  width:57px!important;height:102px!important;border-radius:10px 10px 13px 13px!important;
+  background:linear-gradient(90deg,#8d5362,#e5b9c1 45%,#713044)!important;
+}
+.auth-wrap.signup-page .stilllife-item.cream{
+  width:91px!important;height:67px!important;border-radius:13px 13px 17px 17px!important;
+  background:linear-gradient(90deg,#d8c0b2,#f4e6dc 48%,#b78f8b)!important;
+}
+.auth-wrap.signup-page .stilllife-item.mist{
+  width:49px!important;height:91px!important;border-radius:8px 8px 11px 11px!important;
+  background:linear-gradient(90deg,#572333,#b97889 48%,#4a1828)!important;
+}
+.auth-wrap.signup-page .product-cap{
+  position:absolute!important;top:-13px!important;width:23px!important;height:15px!important;
+  border-radius:4px 4px 2px 2px!important;background:linear-gradient(90deg,#c9a4a9,#f2d9dc,#9d6b78)!important;
+}
+.auth-wrap.signup-page .stilllife-item.mist .product-cap{width:17px!important;height:19px!important;top:-17px!important}
+.auth-wrap.signup-page .cream-lid{
+  position:absolute!important;top:-10px!important;width:100%!important;height:13px!important;
+  border-radius:7px 7px 3px 3px!important;background:linear-gradient(90deg,#a77c7c,#f1d9d0,#a77c7c)!important;
+}
+.auth-wrap.signup-page .product-label{
+  color:#542333!important;text-align:center!important;font:700 7px/1.35 Arial,sans-serif!important;
+  letter-spacing:.08em!important;text-shadow:0 1px rgba(255,255,255,.3)!important;
+}
+.auth-wrap.signup-page .product-label small{font-size:6px!important;letter-spacing:.05em!important}
+.auth-wrap.signup-page .stilllife-caption{
+  display:block!important;margin-top:10px!important;text-align:right!important;
+  color:#e8cbd4!important;font:italic 12px Georgia,serif!important;
+}
+@media(max-width:760px){
+  .auth-wrap.signup-page .signup-beauty-stilllife{
+    left:14px!important;bottom:auto!important;top:205px!important;width:calc(100% - 68px)!important;
+    max-width:340px!important;padding:12px 15px!important;
+  }
+  .auth-wrap.signup-page .stilllife-products{height:94px!important;gap:17px!important}
+  .auth-wrap.signup-page .stilllife-item.serum{height:76px!important}
+  .auth-wrap.signup-page .stilllife-item.cream{height:53px!important}
+  .auth-wrap.signup-page .stilllife-item.mist{height:69px!important}
+  .auth-wrap.signup-page .stilllife-caption{margin-top:5px!important}
+}
+@media(max-width:480px){
+  .auth-wrap.signup-page .signup-beauty-stilllife{top:176px!important;width:calc(100% - 58px)!important}
+}
