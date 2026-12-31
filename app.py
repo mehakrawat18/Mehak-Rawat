@@ -131,9 +131,15 @@ def login():
     if current_user.is_authenticated:
         return redirect(url_for("dashboard"))
     if request.method == "POST":
-        email = request.form.get("email", "").strip().lower()
+        identifier = request.form.get("email", "").strip()
         password = request.form.get("password", "")
-        user = User.query.filter_by(email=email).first()
+        # Accept either the registered email address or account name.
+        user = User.query.filter_by(email=identifier.lower()).first()
+        if user is None and identifier:
+            matching_users = User.query.filter(db.func.lower(User.name) == identifier.lower()).limit(2).all()
+            # Names are not unique, so only accept a name when it identifies one account.
+            if len(matching_users) == 1:
+                user = matching_users[0]
         if user and check_password_hash(user.password_hash, password):
             # Always remember this account across browser restarts until the user logs out.
             login_user(user, remember=True)
