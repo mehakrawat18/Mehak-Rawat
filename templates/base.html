@@ -15,7 +15,7 @@
   <script defer src="{{ url_for('static', filename='js/beauty.js') }}?v=14"></script>
   <script defer src="{{ url_for('static', filename='js/discovery.js') }}?v=14"></script>
 </head>
-<body>
+<body class="{{ 'signup-route' if request.endpoint == 'signup' else '' }}">
 <header class="topbar">
   <a class="brand" href="{{ url_for('home') }}" aria-label="LUNELLE home"><img src="{{ url_for('static', filename='images/lunelle-official-logo.svg') }}" alt="LUNELLE" /></a>
   <nav class="nav" aria-label="Main navigation">
