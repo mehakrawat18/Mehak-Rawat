@@ -125,7 +125,8 @@ def login():
         password = request.form.get("password", "")
         user = User.query.filter_by(email=email).first()
         if user and check_password_hash(user.password_hash, password):
-            login_user(user)
+            remember_device = request.form.get("remember_device") == "on"
+            login_user(user, remember=remember_device)
             if not SkinProfile.query.filter_by(user_id=user.id).first():
                 return redirect(url_for("skin_survey"))
             return redirect(url_for("home"))
