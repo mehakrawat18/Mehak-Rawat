@@ -335,3 +335,21 @@ body{background:var(--lavender-pale)!important;color:var(--lavender-ink)!importa
 .skin-summary-actions .button{background:#36255C!important;color:#fff!important;border-color:#36255C!important}
 .skin-summary-edit{color:#36255C!important;text-decoration:underline;font-weight:650}
 @media(max-width:560px){.skin-summary-page{margin:24px auto 48px;padding:0 14px}.skin-summary-card{border-radius:21px;padding:25px 19px}.skin-summary-actions{flex-direction:column}.skin-summary-actions .button{width:100%;text-align:center}}
+
+
+/* Skincare guidance and routine summary */
+.skin-summary-type{align-items:center}
+.skin-summary-type strong{font-size:1.35rem;line-height:1.45}
+.skin-summary-type p{max-width:620px;margin:2px auto 0;color:#5E506F;line-height:1.65}
+.skin-guide-section{padding:21px 0;border-bottom:1px solid #E5DDEE}
+.skin-guide-section h2{font-size:1.08rem;color:#36255C;margin:0 0 10px}
+.skin-guide-section h2 span{display:inline-block;margin-right:7px;color:#80649C}
+.skin-guide-section>p{color:#695B7E;line-height:1.6;margin:0 0 10px}
+.skin-guide-list{margin:10px 0 0;padding-left:23px;color:#5E506F;line-height:1.75}
+.skin-guide-list li{padding:3px 0 3px 4px}
+.skin-guide-list li::marker{color:#80649C;font-weight:800}
+.skin-guide-tip{margin-top:22px;padding:18px 20px;border:1px solid #DCCFEA;border-radius:17px;background:#F0EAF6;color:#5E506F;line-height:1.6}
+.skin-guide-tip strong{display:block;color:#36255C;margin-bottom:7px}
+.skin-guide-tip p{margin:7px 0}
+.skin-summary-actions #askLunaFromSummary{background:#36255C!important;color:#fff!important;border-color:#36255C!important}
+.skin-summary-actions #askLunaFromSummary:hover{background:#493B59!important}
